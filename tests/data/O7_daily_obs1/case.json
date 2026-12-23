@@ -1,0 +1,30 @@
+{
+  "name": "O7_daily_obs1",
+  "modules": [],
+  "forced": [],
+  "compare": [
+    "hru_t",
+    "hru_rh",
+    "hru_ea",
+    "hru_estar",
+    "hru_u",
+    "hru_p",
+    "hru_rain",
+    "hru_snow",
+    "Pa",
+    "cumhru_rain",
+    "cumhru_snow",
+    "cumhru_snow_meas",
+    "hru_tmax",
+    "hru_tmin",
+    "hru_tmean",
+    "hru_eamean",
+    "hru_umean",
+    "hru_rhmean",
+    "hru_newsnow"
+  ],
+  "notes": "obs#1 (daily t_max/t_min, Freq=1, decimal TDateTime), climate offsets on; includes the upstream ppt_daily_distrib=0 behaviour at Freq=1.",
+  "independent": true,
+  "steps": 365,
+  "reference": "crhmcode 72c845a9, 17-digit output"
+}

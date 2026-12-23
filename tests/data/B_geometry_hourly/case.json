@@ -1,0 +1,34 @@
+{
+  "name": "B_geometry_hourly",
+  "modules": [
+    "global",
+    "calcsun",
+    "longVt#1"
+  ],
+  "forced": [
+    "hru_t",
+    "hru_ea",
+    "hru_rh"
+  ],
+  "compare": [
+    "QdroD",
+    "QdroDext",
+    "QdfoD",
+    "Qdro",
+    "Qdfo",
+    "Qdflat",
+    "QdflatE",
+    "QdflatD",
+    "SolAng",
+    "SunMax",
+    "cosxs",
+    "cosxsflat",
+    "hru_SunAct",
+    "tau",
+    "Qli_Var",
+    "QliVt_Var"
+  ],
+  "notes": "9 HRUs spanning latitude -60..85, slope 0..60, all aspects, elevation 0..4000 m, Time_Offset -6..3 h; calcsun#0 without SunAct (Qsi fallback); longVt#1 (QsiDObs).",
+  "independent": false,
+  "steps": 1080
+}

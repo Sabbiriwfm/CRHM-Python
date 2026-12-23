@@ -1,0 +1,30 @@
+{
+  "name": "O3_smithcreek_decimal_two_files",
+  "modules": [],
+  "forced": [],
+  "compare": [
+    "hru_t",
+    "hru_rh",
+    "hru_ea",
+    "hru_estar",
+    "hru_u",
+    "hru_p",
+    "hru_rain",
+    "hru_snow",
+    "Pa",
+    "cumhru_rain",
+    "cumhru_snow",
+    "cumhru_snow_meas",
+    "hru_tmax",
+    "hru_tmin",
+    "hru_tmean",
+    "hru_eamean",
+    "hru_umean",
+    "hru_rhmean",
+    "hru_newsnow"
+  ],
+  "notes": "Upstream Yorkton hourly + Smith Creek daily ppt (decimal TDateTime); 12 HRUs with elevation/lapse/precip-elevation/catch/snow-rain/distribution combinations; run starts 1955-10-01, 2.75 years after the files.",
+  "independent": true,
+  "steps": 720,
+  "reference": "crhmcode 72c845a9, 17-digit output"
+}

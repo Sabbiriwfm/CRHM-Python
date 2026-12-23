@@ -1,0 +1,4121 @@
+{
+  "C1_badlake_intcp_albedo_netall": {
+    "notes": "Upstream Bad Lake (3 HRUs, 1973-1976): obs, calcsun, intcp, pbsm, ebsm, netall and albedo in Python; no forced input (crack/evap/Soil/Netroute after them are not run).",
+    "forced": [],
+    "steps": 26280,
+    "nhru": 3,
+    "first": "1973-01-01T01:00",
+    "last": "1976-01-01T00:00",
+    "values": 3942000,
+    "seconds_cxx": 3.02,
+    "seconds_python": 10.61,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumnet_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumnet_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C2_stress_canopy0": {
+    "notes": "12 HRUs (3 in the southern hemisphere for albedo), canopy and clearing HRUs, LAI 0.1-20, Ht 0.3-30 m (some above Zwind), Sbar 0-20, both evaporation options; CanopyClearing#0 (Qsi and Qli observations), calcsun#1, longVt#0, walmsley_wind.",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 16188480,
+    "seconds_cxx": 11.96,
+    "seconds_python": 31.15,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C3_stress_canopy1": {
+    "notes": "12 HRUs (3 in the southern hemisphere for albedo), canopy and clearing HRUs, LAI 0.1-20, Ht 0.3-30 m (some above Zwind), Sbar 0-20, both evaporation options; CanopyClearing#1 (Qsi observation, QliVt_Var from longVt).",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 16188480,
+    "seconds_cxx": 11.78,
+    "seconds_python": 30.03,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C4_stress_canopy2": {
+    "notes": "12 HRUs (3 in the southern hemisphere for albedo), canopy and clearing HRUs, LAI 0.1-20, Ht 0.3-30 m (some above Zwind), Sbar 0-20, both evaporation options; CanopyClearing#2 (QsiS_Var from Annandale#1, Qli observation), longVt#2.",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 16819200,
+    "seconds_cxx": 12.42,
+    "seconds_python": 31.05,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiA_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiD_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiS_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C5_stress_canopy3": {
+    "notes": "12 HRUs (3 in the southern hemisphere for albedo), canopy and clearing HRUs, LAI 0.1-20, Ht 0.3-30 m (some above Zwind), Sbar 0-20, both evaporation options; CanopyClearing#3 (QsiS_Var from Annandale#1, QliVt_Var from longVt#2) - the Brandon/Smith Creek setup.",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 16819200,
+    "seconds_cxx": 12.11,
+    "seconds_python": 29.95,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiA_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiD_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiS_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C6_stress_canopy4": {
+    "notes": "12 HRUs (3 in the southern hemisphere for albedo), canopy and clearing HRUs, LAI 0.1-20, Ht 0.3-30 m (some above Zwind), Sbar 0-20, both evaporation options; CanopyClearing#4 (QsiA_Var from Annandale#1, QliVt_Var).",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 16819200,
+    "seconds_cxx": 12.36,
+    "seconds_python": 30.63,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiA_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiD_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QsiS_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C7_stress_canopy3_3hourly": {
+    "notes": "As C5 at 3-hourly (Freq=8): canopy unloading coefficient uses integer 4032/Freq.",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 5840,
+    "nhru": 12,
+    "first": "1973-01-01T03:00",
+    "last": "1975-01-01T00:00",
+    "values": 5606400,
+    "seconds_cxx": 4.2,
+    "seconds_python": 13.0,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QsiA_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QsiD_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QsiS_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C8_daily_annandale0_albedo": {
+    "notes": "Daily (Freq=1) obs#1, Annandale#0 (declared observations QsiA/QsiD/QsiS), intcp, netall, pbsm, ebsm (daily branch), albedo; no forced input.",
+    "forced": [],
+    "steps": 1094,
+    "nhru": 12,
+    "first": "1973-01-01T00:00",
+    "last": "1975-12-30T00:00",
+    "values": 695784,
+    "seconds_cxx": 0.74,
+    "seconds_python": 5.64,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumnet_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumnet_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  },
+  "C9_brandon_canopy3": {
+    "notes": "Upstream Brandon parameters (58 HRUs, 1960-1961) with its Annandale#1, walmsley_wind, longVt#2, CanopyClearing#3, netall, ebsm#1, pbsm#1 chain; albedo placed last. pbsm#1 rewrites the shared inhibit_evap read by CanopyClearing (computed in Python since v1.40). hru_evap (evap_Resist, not translated) is still forced.",
+    "forced": [
+      [
+        "hru_evap",
+        1,
+        "CanopyClearing"
+      ]
+    ],
+    "steps": 17544,
+    "nhru": 58,
+    "first": "1960-01-01T01:00",
+    "last": "1962-01-01T00:00",
+    "values": 81404160,
+    "seconds_cxx": 143.27,
+    "seconds_python": 64.23,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qdro": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qdfo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qdflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "SolAng": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QsiA_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QsiD_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QsiS_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_Uadjust": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "hru_Uchange": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "WR": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qnsn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qsisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Qlisn_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "k": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Tauc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "ra": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "drip_cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "direct_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_net_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_Subl_Cpy": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Pevap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "rain_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Snow_load": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "direct_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_SUnload_H2O": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_SUnload": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_net_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "net_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "u_FHt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Cc": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_intcp_evap": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Rn": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "netD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "RnD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "RnD_POS": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "cum_net": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "Albedo": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "meltflag": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "winter": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "net_snowD": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "newsnowcnt": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      },
+      "SWE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1017552,
+        "exact": 1.0
+      }
+    },
+    "bit_identical_fraction": 1.0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "A_badlake_hourly",
+  "modules": [
+    "global",
+    "calcsun",
+    "longVt",
+    "netall"
+  ],
+  "forced": [
+    "hru_t",
+    "hru_ea",
+    "hru_rh",
+    "Albedo"
+  ],
+  "compare": [
+    "QdroD",
+    "QdroDext",
+    "QdfoD",
+    "Qdro",
+    "Qdfo",
+    "Qdflat",
+    "QdflatE",
+    "QdflatD",
+    "SolAng",
+    "SunMax",
+    "cosxs",
+    "cosxsflat",
+    "hru_SunAct",
+    "tau",
+    "Qli_Var",
+    "QliVt_Var",
+    "net",
+    "Rn",
+    "netD",
+    "RnD",
+    "RnD_POS",
+    "cum_net"
+  ],
+  "notes": "Upstream Bad Lake project (3 HRUs, 1973-1976, hourly); calcsun uses SunAct; longVt#0 (Qsi daily mean).",
+  "independent": false,
+  "steps": 1080
+}

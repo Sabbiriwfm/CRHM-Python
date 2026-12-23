@@ -1,0 +1,207 @@
+--- a/crhmcode/src/modules/waterquality/ClassWQ_Netroute_M_D.cpp
++++ b/crhmcode/src/modules/waterquality/ClassWQ_Netroute_M_D.cpp
+@@ -1,4 +1,5 @@
+ #include "ClassWQ_Netroute_M_D.h"
++#include <vector>
+ 
+ 
+ void ClassWQ_Netroute_M_D::decl(void) {
+@@ -373,6 +374,16 @@
+         gwDelay_mWQ[Sub] = new ClassClark(gwinflow_mWQ_lay[Sub], gwoutflow_mWQ_lay[Sub], gwKstorage, gwLag, nhru, -1);
+     } // for Sub
+ 
++    // The solute delays were just re-created: give them the same coefficients as the water delay again.
++    if (variation == VARIATION_ORG) {
++        for (long Sub = 0; Sub < numsubstances; ++Sub)
++            for (hh = 0; hh < nhru; ++hh) {
++                hruDelay_mWQ[Sub]->c0[hh] = hruDelay->c0[hh];
++                hruDelay_mWQ[Sub]->c1[hh] = hruDelay->c1[hh];
++                hruDelay_mWQ[Sub]->c2[hh] = hruDelay->c2[hh];
++            }
++    }
++
+     for (hh = 0; hh < nhru; ++hh) {
+         Reset_WQ(hh, inflow, inflow_mWQ_lay);
+         Reset_WQ(hh, cuminflow, cuminflow_mWQ_lay);
+@@ -481,12 +492,23 @@
+         } // for Sub
+     } // for hh
+ 
++    std::vector<double> water_0[5];
++
+     // Substances loop (outer loop)
+     for (long Sub = 0; Sub < numsubstances; ++Sub) {
+ 
+         if (Sub == 0) // saves all HRUs, non WQ variables the first time
+             Save();
+ 
++        // Every substance must see the same sequence of water volumes: start each one from the saved water state.
++        double* water[5] = { redirected_residual, soil_rechr, soil_moist, Sd, gw };
++        for (int w = 0; w < 5; ++w) {
++            if (Sub == 0)
++                water_0[w].assign(water[w], water[w] + nhru);
++            else
++                std::copy(water_0[w].begin(), water_0[w].end(), water[w]);
++        }
++
+         for (long jj = 0; chkStruct(jj); ++jj) { // HRUs not in sequence
+ 
+             for (hh = 0; chkStruct(hh); ++hh) {
+@@ -750,17 +772,17 @@
+                         Amount = outflow[hh] - Used[hh];
+                         Amount = Amount / hru_area[To] * distrib_hru[hh][To] / (distrib_sum[hh] - distrib_Basin[hh]); // outflow (mm*km^2/int) to mm
+ 
+-                        if (distrib_sum[hh] - distrib_Basin[hh] > minFlow_WQ) {
++                        if (distrib_sum[hh] - distrib_Basin[hh] > 0.0) {
+                             Amount_mWQ = (outflow_mWQ_lay[Sub][hh] - Used_mWQ_lay[Sub][hh]) / hru_area[To] * distrib_hru[hh][To];
+                             Amount_mWQ /= (distrib_sum[hh] - distrib_Basin[hh]);
+-                            //}else{
++                            }else{
+                             Amount_mWQ = 0.0f;
+                         }
+ 
+ 
+                         if (preferential_flow[hh]) {
+ 
+-                            if (gw[To] + Amount > minFlow_WQ) {
++                            if (gw[To] + Amount > 0.0) {
+                                 gw_conc_lay[Sub][To] = gw_conc_lay[Sub][To] * gw[To] + Amount_mWQ;
+                                 gw_conc_lay[Sub][To] /= (gw[To] + Amount);
+                             }
+@@ -769,10 +791,8 @@
+                                 gw_conc_lay[Sub][To] = 0.0f;
+                             }
+ 
+-                            if (Sub == numsubstances - 1) {
+-                                gw[To] += Amount;
+-                                cum_preferential_flow_to_gw[To] += Amount;
+-                            }
++                            gw[To] += Amount;
++                            if (Sub == numsubstances - 1) cum_preferential_flow_to_gw[To] += Amount;
+ 
+                             Amount = 0.0;
+                             Amount_mWQ = 0.0;
+@@ -782,7 +802,7 @@
+                                 double Excess = soil_rechr[To] + Amount - soil_rechr_max[To];
+                                 double Free = Amount - Excess;
+ 
+-                                if (soil_rechr[To] + Amount > minFlow_WQ) {
++                                if (soil_rechr[To] + Amount > 0.0) {
+                                     conc_soil_rechr_lay[Sub][To] = conc_soil_rechr_lay[Sub][To] * soil_rechr[To] + Amount_mWQ;
+                                     conc_soil_rechr_lay[Sub][To] /= (soil_rechr[To] + Amount);
+                                 }
+@@ -790,7 +810,7 @@
+                                     conc_soil_rechr_lay[Sub][To] = 0.0f;
+                                 }
+ 
+-                                if (soil_lower[To] + soil_rechr[To] + Free > minFlow_WQ) {
++                                if (soil_lower[To] + soil_rechr[To] + Free > 0.0) {
+                                     soil_moist_conc_lay[Sub][To] = (conc_soil_lower_lay[Sub][To] * soil_lower[To] + conc_soil_rechr_lay[Sub][To] * soil_rechr[To] + Amount_mWQ * Free); // present mQW
+                                     soil_moist_conc_lay[Sub][To] /= (soil_lower[To] + soil_rechr[To] + Free);
+                                 }
+@@ -798,17 +818,15 @@
+                                     soil_moist_conc_lay[Sub][To] = 0.0f;
+                                 }
+ 
+-                                if (Sub == numsubstances - 1) {
+-                                    soil_rechr[To] += Free;
+-                                    soil_moist[To] = soil_lower[To] + soil_rechr[To];
+-                                }
++                                soil_rechr[To] += Free;
++                                soil_moist[To] = soil_lower[To] + soil_rechr[To];
+                                 Amount = Excess;
+                                 Amount_mWQ = conc_soil_rechr_lay[Sub][To] * Excess;
+ 
+                             }
+                             else {
+ 
+-                                if (soil_rechr[To] + Amount > minFlow_WQ) {
++                                if (soil_rechr[To] + Amount > 0.0) {
+                                     conc_soil_rechr_lay[Sub][To] = conc_soil_rechr_lay[Sub][To] * soil_rechr[To] + Amount_mWQ;
+                                     conc_soil_rechr_lay[Sub][To] /= (soil_rechr[To] + Amount);
+                                 }
+@@ -816,7 +834,7 @@
+                                     conc_soil_rechr_lay[Sub][To] = 0.0;
+                                 }
+ 
+-                                if (soil_lower[To] + soil_rechr[To] + Amount > minFlow_WQ) {
++                                if (soil_lower[To] + soil_rechr[To] + Amount > 0.0) {
+                                     soil_moist_conc_lay[Sub][To] = (conc_soil_lower_lay[Sub][To] * soil_lower[To] + conc_soil_rechr_lay[Sub][To] * (soil_rechr[To] + Amount_mWQ));
+                                     soil_moist_conc_lay[Sub][To] /= (soil_lower[To] + soil_rechr[To] + Amount); // amount used
+                                 }
+@@ -824,10 +842,8 @@
+                                     soil_moist_conc_lay[Sub][To] = 0.0f;
+                                 }
+ 
+-                                if (Sub == numsubstances - 1) {
+-                                    soil_rechr[To] = soil_rechr[To] + Amount;
+-                                    soil_moist[To] = soil_lower[To] + soil_rechr[To];
+-                                }
++                                soil_rechr[To] = soil_rechr[To] + Amount;
++                                soil_moist[To] = soil_lower[To] + soil_rechr[To];
+ 
+                                 Amount = 0.0;
+                                 Amount_mWQ = 0.0;
+@@ -839,7 +855,7 @@
+                                 double Excess = Sd[To] + Amount - Sdmax[To];
+                                 double Free = Amount - Excess;
+ 
+-                                if (Sd[To] + Amount > minFlow_WQ) {
++                                if (Sd[To] + Amount > 0.0) {
+                                     Sd_conc_lay[Sub][To] = Sd_conc_lay[Sub][To] * Sd[To] + Amount_mWQ * Free / Amount;
+                                     Sd_conc_lay[Sub][To] /= (Sd[To] + Free);
+                                 }
+@@ -849,10 +865,8 @@
+ 
+                                 cum_to_Sd_mWQ_lay[Sub][To] += Amount_mWQ * Free / Amount;
+ 
+-                                if (Sub == numsubstances - 1) {
+-                                    Sd[To] += Free;
+-                                    cum_to_Sd[To] += Amount;
+-                                }
++                                Sd[To] += Free;
++                                if (Sub == numsubstances - 1) cum_to_Sd[To] += Amount;
+ 
+                                 Amount = Excess;
+                                 Amount_mWQ = Sd_conc_lay[Sub][To] * Excess;
+@@ -860,7 +874,7 @@
+                             }
+                             else {
+ 
+-                                if (Sd[To] + Amount > minFlow_WQ) {
++                                if (Sd[To] + Amount > 0.0) {
+                                     Sd_conc_lay[Sub][To] = Sd_conc_lay[Sub][To] * Sd[To] + Amount_mWQ;
+                                     Sd_conc_lay[Sub][To] /= (Sd[To] + Amount);
+                                 }
+@@ -868,17 +882,15 @@
+                                     Sd_conc_lay[Sub][To] = 0.0;
+                                 }
+ 
+-                                if (Sub == numsubstances - 1) {
+-                                    Sd[To] = Sd[To] + Amount;
+-                                    cum_to_Sd[To] += Amount;
+-                                }
++                                Sd[To] = Sd[To] + Amount;
++                                if (Sub == numsubstances - 1) cum_to_Sd[To] += Amount;
+ 
+                                 Amount = 0.0;
+                                 Amount_mWQ = 0.0;
+                             }
+                         } // if !Sd_ByPass
+ 
+-                        if ((redirected_residual[To] + Amount * hru_area[To]) > minFlow_WQ) { // handle excess
++                        if ((redirected_residual[To] + Amount * hru_area[To]) > 0.0) { // handle excess
+                             redirected_residual_conc_lay[Sub][To] = redirected_residual_conc_lay[Sub][To] * redirected_residual[To] + Amount_mWQ * hru_area[To];
+                             redirected_residual_conc_lay[Sub][To] /= (redirected_residual[To] + Amount * hru_area[To]);
+                         }
+@@ -886,9 +898,7 @@
+                             redirected_residual_conc_lay[Sub][To] = 0.0f;
+                         } // contribute to this array
+ 
+-                        if (Sub == numsubstances - 1) {
+-                            redirected_residual[To] += Amount * hru_area[To];
+-                        }
++                        redirected_residual[To] += Amount * hru_area[To];
+ 
+                         Amount = 0.0;
+                         Amount_mWQ = 0.0;

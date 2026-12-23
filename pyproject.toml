@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crhmpy"
+version = "1.40.0a0"
+description = "Python implementation of the Cold Regions Hydrological Model (CRHM/CRHM-WQ), verified module by module against the original C++"
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24,<3", "pandas>=2.0,<4"]
+
+[project.optional-dependencies]
+export = ["openpyxl>=3.1", "matplotlib>=3.7"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["crhmpy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

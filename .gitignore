@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CRHM-Python
+crhm_build/
+runs/
+crhmRun*.log
+wetland_nitrogen_run/

@@ -1,0 +1,1410 @@
+{
+  "O1_badlake_hourly": {
+    "notes": "Upstream Bad Lake project (3 HRUs, 1973-1976, hourly, ea filter, ElevChng_flag=1); obs + calcsun#0 + longVt#0 run independently.",
+    "independent": true,
+    "steps": 26280,
+    "nhru": 3,
+    "first": "1973-01-01T01:00",
+    "last": "1976-01-01T00:00",
+    "values": 2759400,
+    "seconds_cxx": 1.68,
+    "seconds_python": 5.45,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 2.7319142038515527e-16,
+        "n": 78840,
+        "exact": 0.9452054794520548
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 1.3322676295501878e-15,
+        "max_rel": 3.693281538249047e-16,
+        "n": 78840,
+        "exact": 0.8712328767123287
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 1.22367484034759e-14,
+        "n": 78840,
+        "exact": 0.967351598173516
+      },
+      "Qdfo": {
+        "max_abs": 4.263256414560601e-14,
+        "max_rel": 6.235463539206795e-16,
+        "n": 78840,
+        "exact": 0.9430365296803653
+      },
+      "Qdflat": {
+        "max_abs": 3.410605131648481e-13,
+        "max_rel": 5.413666425102092e-16,
+        "n": 78840,
+        "exact": 0.9761415525114155
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.1877013488155705e-16,
+        "n": 78840,
+        "exact": 0.9452054794520548
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 2.9401482014949685e-15,
+        "n": 78840,
+        "exact": 0.9311643835616439
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 6.129827547978104e-16,
+        "n": 78840,
+        "exact": 0.924923896499239
+      },
+      "QliVt_Var": {
+        "max_abs": 1.7053025658242404e-13,
+        "max_rel": 5.742410052856655e-16,
+        "n": 78840,
+        "exact": 0.9404870624048707
+      }
+    }
+  },
+  "O2_brandon_two_files": {
+    "notes": "Upstream Brandon project parameters (58 HRUs), hourly + daily precipitation file, 1960-1962.",
+    "independent": true,
+    "steps": 26304,
+    "nhru": 58,
+    "first": "1960-01-01T01:00",
+    "last": "1963-01-01T00:00",
+    "values": 28987008,
+    "seconds_cxx": 19.49,
+    "seconds_python": 23.99,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 1525632,
+        "exact": 1.0
+      }
+    }
+  },
+  "O3_smithcreek_decimal_two_files": {
+    "notes": "Upstream Yorkton hourly + Smith Creek daily ppt (decimal TDateTime); 12 HRUs with elevation/lapse/precip-elevation/catch/snow-rain/distribution combinations; run starts 1955-10-01, 2.75 years after the files.",
+    "independent": true,
+    "steps": 19752,
+    "nhru": 12,
+    "first": "1955-10-01T01:00",
+    "last": "1958-01-01T00:00",
+    "values": 4503456,
+    "seconds_cxx": 3.17,
+    "seconds_python": 7.8,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 237024,
+        "exact": 1.0
+      }
+    }
+  },
+  "O4_stations_hourly": {
+    "notes": "12 HRUs, 3 t/rh stations, 2 u and p stations, 2-station daily ppt file, HRU_OBS values above the station count (clamped), all catchadjust/snow_rain_determination/ppt_daily_distrib options; no climate offsets (do_t_day, do_rh_day, do_p, do_ppt); calcsun#1 + longVt#0.",
+    "independent": true,
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 7358400,
+    "seconds_cxx": 5.28,
+    "seconds_python": 8.94,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 7.188119358048603e-16,
+        "n": 210240,
+        "exact": 0.9203196347031963
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 1.3322676295501878e-15,
+        "max_rel": 5.269287571632191e-16,
+        "n": 210240,
+        "exact": 0.830365296803653
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 2.776420555943138e-14,
+        "n": 210240,
+        "exact": 0.9540334855403348
+      },
+      "Qdfo": {
+        "max_abs": 5.684341886080802e-14,
+        "max_rel": 8.776353880622023e-16,
+        "n": 210240,
+        "exact": 0.9307743531202435
+      },
+      "Qdflat": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 6.082608944217596e-16,
+        "n": 210240,
+        "exact": 0.9660483257229833
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 3.699442689024424e-16,
+        "n": 210240,
+        "exact": 0.9312785388127854
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 1.0854044121961779e-14,
+        "n": 210240,
+        "exact": 0.92537100456621
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 5.329070518200751e-15,
+        "max_rel": 4.735755271180976e-14,
+        "n": 210240,
+        "exact": 0.8993150684931507
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 6.614896774905765e-16,
+        "n": 210240,
+        "exact": 0.9238156392694064
+      },
+      "QliVt_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 5.723673388015738e-16,
+        "n": 210240,
+        "exact": 0.9404585235920853
+      }
+    }
+  },
+  "O5_stations_hourly_climate": {
+    "notes": "12 HRUs, 3 t/rh stations, 2 u and p stations, 2-station daily ppt file, HRU_OBS values above the station count (clamped), all catchadjust/snow_rain_determination/ppt_daily_distrib options; with ClimChng_t/ClimChng_precip/ClimChng_flag (the *_Clim corrections); calcsun#1 + longVt#0.",
+    "independent": true,
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 7358400,
+    "seconds_cxx": 5.01,
+    "seconds_python": 8.24,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 7.188119358048603e-16,
+        "n": 210240,
+        "exact": 0.9203196347031963
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 1.3322676295501878e-15,
+        "max_rel": 5.269287571632191e-16,
+        "n": 210240,
+        "exact": 0.830365296803653
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 2.776420555943138e-14,
+        "n": 210240,
+        "exact": 0.9540334855403348
+      },
+      "Qdfo": {
+        "max_abs": 5.684341886080802e-14,
+        "max_rel": 8.776353880622023e-16,
+        "n": 210240,
+        "exact": 0.9307743531202435
+      },
+      "Qdflat": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 6.082608944217596e-16,
+        "n": 210240,
+        "exact": 0.9660483257229833
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 3.699442689024424e-16,
+        "n": 210240,
+        "exact": 0.9312785388127854
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 1.0854044121961779e-14,
+        "n": 210240,
+        "exact": 0.92537100456621
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 5.329070518200751e-15,
+        "max_rel": 4.735755271180976e-14,
+        "n": 210240,
+        "exact": 0.8993150684931507
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 2.8421709430404007e-13,
+        "max_rel": 7.280842004067405e-16,
+        "n": 210240,
+        "exact": 0.92371099695586
+      },
+      "QliVt_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 6.11144702708803e-16,
+        "n": 210240,
+        "exact": 0.9398972602739726
+      }
+    }
+  },
+  "O6_stations_3hourly_climate": {
+    "notes": "As O5 at 3-hourly (Freq=8) with the daily ppt file (ModN=8).",
+    "independent": true,
+    "steps": 5840,
+    "nhru": 12,
+    "first": "1973-01-01T03:00",
+    "last": "1975-01-01T00:00",
+    "values": 2452800,
+    "seconds_cxx": 1.84,
+    "seconds_python": 4.63,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 4.180993666675052e-16,
+        "n": 70080,
+        "exact": 0.9182648401826484
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 8.881784197001252e-16,
+        "max_rel": 4.260768417957036e-16,
+        "n": 70080,
+        "exact": 0.8210045662100457
+      },
+      "Qdro": {
+        "max_abs": 3.410605131648481e-13,
+        "max_rel": 1.2177748773207126e-14,
+        "n": 70080,
+        "exact": 0.9419235159817352
+      },
+      "Qdfo": {
+        "max_abs": 4.263256414560601e-14,
+        "max_rel": 7.6954270123139825e-16,
+        "n": 70080,
+        "exact": 0.9264554794520548
+      },
+      "Qdflat": {
+        "max_abs": 3.410605131648481e-13,
+        "max_rel": 5.110159538448786e-16,
+        "n": 70080,
+        "exact": 0.9557933789954338
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.329640462990101e-16,
+        "n": 70080,
+        "exact": 0.9310502283105023
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 4.064156734983794e-15,
+        "n": 70080,
+        "exact": 0.9148972602739726
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 5.329070518200751e-15,
+        "max_rel": 7.867442908645625e-15,
+        "n": 70080,
+        "exact": 0.9052511415525114
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 70080,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 6.560008447856673e-16,
+        "n": 70080,
+        "exact": 0.9233590182648402
+      },
+      "QliVt_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 6.098191412983874e-16,
+        "n": 70080,
+        "exact": 0.9401969178082191
+      }
+    }
+  },
+  "O7_daily_obs1": {
+    "notes": "obs#1 (daily t_max/t_min, Freq=1, decimal TDateTime), climate offsets on; includes the upstream ppt_daily_distrib=0 behaviour at Freq=1.",
+    "independent": true,
+    "steps": 1094,
+    "nhru": 12,
+    "first": "1973-01-01T00:00",
+    "last": "1975-12-30T00:00",
+    "values": 249432,
+    "seconds_cxx": 0.48,
+    "seconds_python": 3.4,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 13128,
+        "exact": 1.0
+      }
+    }
+  },
+  "O8_rain_snow_obs2": {
+    "notes": "obs#2 (obs_rain/obs_snow through HRU_OBS row 4), 12 HRUs, 2 stations, hourly.",
+    "independent": true,
+    "steps": 17520,
+    "nhru": 12,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "values": 3994560,
+    "seconds_cxx": 2.68,
+    "seconds_python": 5.52,
+    "passed": true,
+    "variables": {
+      "hru_t": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rh": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_ea": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_estar": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_u": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_p": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "Pa": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_rain": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "cumhru_snow_meas": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmin": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_tmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_eamean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_umean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_rhmean": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      },
+      "hru_newsnow": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 210240,
+        "exact": 1.0
+      }
+    }
+  }
+}

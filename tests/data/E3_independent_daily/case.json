@@ -1,0 +1,23 @@
+{
+  "name": "E3_independent_daily",
+  "modules": [],
+  "forced": [],
+  "compare": [
+    "QdroD",
+    "QdroDext",
+    "QdfoD",
+    "Qdro",
+    "Qdfo",
+    "Qdflat",
+    "QdflatE",
+    "QdflatD",
+    "SolAng",
+    "SunMax",
+    "cosxs",
+    "cosxsflat",
+    "hru_SunAct"
+  ],
+  "notes": "Independent run, daily timestep: basin+global+calcsun#2 (QsiD_Obs), 9 HRUs, 1973-1975.",
+  "independent": true,
+  "steps": 365
+}

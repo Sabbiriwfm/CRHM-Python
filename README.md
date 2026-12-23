@@ -46,9 +46,11 @@ df, units = read_output(run / "output.txt")
 
 Bit-identical results need Linux (glibc), where the references were made. On
 Windows the C library rounds `exp`, `log` and `pow` differently in the last
-bit. The Snobal modules amplify this, so a small share of their values differs
-from the reference there. The tests allow for this on Snobal projects only;
-all other modules must match within 1e-12 on every system.
+bit. Snobal (`SnobalCRHM`) amplifies this: most values still agree closely, but
+when a thin snow layer melts out one step earlier or later, single values can
+differ clearly. The tests allow for this on projects that use Snobal, where at
+most 5 % of a variable's values may differ by more than one millionth of its
+largest value. All other projects must match within 1e-12 on every system.
 
 ## Notebooks
 

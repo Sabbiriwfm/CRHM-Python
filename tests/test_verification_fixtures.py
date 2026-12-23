@@ -19,11 +19,14 @@ TOL = 1e-12
 
 # The references were made with glibc. Other C libraries (Windows, macOS) round exp, log and pow
 # differently in the last bit, and Snobal's adaptive time step and layer thresholds amplify that
-# difference. There, and for Snobal projects only, a few values may differ by more than TOL. With
-# glibc, and for every other module on any system, TOL applies to every value.
+# difference: a thin layer can melt out one step earlier or later, so single values can differ a lot
+# while the run as a whole agrees. There, and for Snobal projects only, the test limits how many
+# values differ noticeably. The limits come from runs with exp, log, pow etc. perturbed by one unit
+# in the last place (at most 4.5 % of a variable's values beyond 1e-6). With glibc, and for projects
+# without Snobal on any system, TOL applies to every value.
 GLIBC = platform.libc_ver()[0] == "glibc"
-OTHER_LIBC_MAX_FRACTION = 0.10   # share of a variable's values that may exceed TOL
-OTHER_LIBC_MAX_ERROR = 0.01      # largest difference, relative to the variable's largest value
+OTHER_LIBC_TOL = 1e-6            # noticeable difference, relative to the variable's largest value
+OTHER_LIBC_MAX_FRACTION = 0.05   # share of a variable's values that may differ by more than that
 
 
 @pytest.mark.parametrize("case_dir", CASES, ids=[c.name for c in CASES])
@@ -61,6 +64,7 @@ def test_matches_cxx_reference(case_dir):
         if strict:
             assert not bad.any(), f"{meta['name']}:{k} max rel {rel.max():.3e}"
         else:
-            scaled = np.abs(a - b).max() / max(np.abs(a).max(), 1e-300)
-            assert not bad.any() or (bad.mean() <= OTHER_LIBC_MAX_FRACTION and scaled <= OTHER_LIBC_MAX_ERROR), \
-                f"{meta['name']}:{k} {bad.mean():.2%} of values differ, max {scaled:.3e} of the largest value"
+            scaled = np.abs(a - b) / max(np.abs(a).max(), 1e-300)
+            share = (scaled > OTHER_LIBC_TOL).mean()
+            assert not bad.any() or share <= OTHER_LIBC_MAX_FRACTION, \
+                f"{meta['name']}:{k} {share:.2%} of values differ noticeably, max {scaled.max():.3e} of the largest value"

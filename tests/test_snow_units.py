@@ -4,7 +4,7 @@ import math
 import numpy as np
 import pytest
 
-from crhmpy.core import cxx
+from crhmpy.core import cxx, libm
 from crhmpy.modules import snobal
 from crhmpy.modules.radiation import Basin
 from crhmpy.modules.snobal import SnobalCRHM, SnobalTerminate
@@ -34,9 +34,9 @@ def test_new_tsno_clamps_at_crhm_tm_not_freeze():
 
 def test_libm_wrappers_match_scalar_math_per_element():
     x = np.linspace(0.1, 50.0, 1001)
-    assert np.array_equal(cxx.cpow(x, 0.73), np.array([math.pow(v, 0.73) for v in x]))
-    assert np.array_equal(cxx.cexp(-x / 7), np.array([math.exp(-v / 7) for v in x]))
-    assert np.array_equal(cxx.clog(x), np.array([math.log(v) for v in x]))
+    assert np.array_equal(cxx.cpow(x, 0.73), np.array([libm.pow(v, 0.73) for v in x]))
+    assert np.array_equal(cxx.cexp(-x / 7), np.array([libm.exp(-v / 7) for v in x]))
+    assert np.array_equal(cxx.clog(x), np.array([libm.log(v) for v in x]))
 
 
 def test_declared_defaults_are_clipped_to_range_but_project_values_are_not():

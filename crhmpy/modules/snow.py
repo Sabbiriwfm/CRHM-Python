@@ -38,6 +38,7 @@ import math
 
 import numpy as np
 
+from ..core import libm
 from ..core.cxx import f32, sqr
 from .base import Context, Module, ParamDecl
 from .canopy import _div, _log, _pow, depth_of_snow
@@ -116,7 +117,7 @@ def probability_threshold_new(SWE, t, Uten_Prob, Snow, SnowAge, DrySnow, Freq):
         while Wind <= Uten_Prob and Uten_Prob >= 3.0:
             Wind = Wind + 0.1
             c = (-sqr(Wind - Mean)) / (2.0 * sqr(Variance))
-            Probability = Probability + (1.0 / (Variance * 2.5055)) * (math.exp(c)) * 0.1
+            Probability = Probability + (1.0 / (Variance * 2.5055)) * (libm.exp(c)) * 0.1
         Threshold = 9.43 + 0.18 * t + 0.0033 * sqr(t)
     elif t < 0.0 and DrySnow:
         SnowAge = SnowAge + 24.0 / Freq
@@ -125,7 +126,7 @@ def probability_threshold_new(SWE, t, Uten_Prob, Snow, SnowAge, DrySnow, Freq):
         while Wind <= Uten_Prob and Uten_Prob >= 3.0:
             Wind = Wind + 0.1
             c = (-sqr(Wind - Mean)) / (2.0 * sqr(Variance))
-            Probability = Probability + (1.0 / (Variance * 2.5055)) * (math.exp(c)) * 0.1
+            Probability = Probability + (1.0 / (Variance * 2.5055)) * (libm.exp(c)) * 0.1
         Threshold = 9.43 + 0.18 * t + 0.0033 * sqr(t)
     elif t >= 0.0 or not DrySnow:
         DrySnow = 0
@@ -135,7 +136,7 @@ def probability_threshold_new(SWE, t, Uten_Prob, Snow, SnowAge, DrySnow, Freq):
         while Wind <= Uten_Prob and Uten_Prob > 7.0:
             Wind = Wind + 0.1
             c = (-sqr(Wind - Mean)) / (2.0 * sqr(Variance))
-            Probability = Probability + (1.0 / (Variance * 2.5055)) * (math.exp(c)) * 0.1
+            Probability = Probability + (1.0 / (Variance * 2.5055)) * (libm.exp(c)) * 0.1
         Threshold = 9.9
     return Probability, Threshold, SnowAge, DrySnow
 
@@ -169,14 +170,14 @@ def pbsm_kernel(E_StubHt, Uthr, t, u, rh, Fetch, N_S, A_S, Interval):
     if rh >= 1.0:
         rh = rh / 100.0
     Lamb = 0.000076843 * Temp + 0.003130762
-    Diff = _f206e5 * math.pow(Temp / 273.0, _f175)
+    Diff = _f206e5 * libm.pow(Temp / 273.0, _f175)
     B = P_LATH * P_M / (P_R * Temp) - 1.0
-    Es = _f61115 * math.exp(_f22452 * (Temp - 273.0) / Temp)
+    Es = _f61115 * libm.exp(_f22452 * (Temp - 273.0) / Temp)
     SvDens = (Es * P_M) / (P_R * Temp)
     Sigma2 = rh - 1.0
     if u > Uthr:
         Usthr = _f003697 * Uthr
-        Ustar = _f002264 * math.pow(u, _f1295)
+        Ustar = _f002264 * libm.pow(u, _f1295)
         if E_StubHt > 0.0001:
             RauTerm = 1.0 / ((1.0 - Sigma * Lambda) * (1.0 + P_Beta * Lambda))
         else:
@@ -209,7 +210,7 @@ def pbsm_kernel(E_StubHt, Uthr, t, u, rh, Fetch, N_S, A_S, Interval):
         p_ref = _pow(_f005628 * Ustar, _fm0544)
         Z = Zr + Inc
         while Z <= 0.15:
-            Nz = 0.8 * math.exp(-1.55 * (p_ref - _pow(Z, _fm0544)))
+            Nz = 0.8 * libm.exp(-1.55 * (p_ref - _pow(Z, _fm0544)))
             if Nz <= Nsalt:
                 break
             Z = Z + Inc
@@ -228,7 +229,7 @@ def pbsm_kernel(E_StubHt, Uthr, t, u, rh, Fetch, N_S, A_S, Interval):
             restart = False
             H = Z + Inc
             while H <= Bound:
-                Nh = 0.8 * math.exp(_fm155 * (p_ref - _pow(H, _fm0544)))
+                Nh = 0.8 * libm.exp(_fm155 * (p_ref - _pow(H, _fm0544)))
                 Nz = Nh
                 UstarZ = Ustar * _pow(_f12 / (_f12 + Nz), 0.5)
                 Uz = (UstarZ / P_KARMAN) * _log(H / ((_f000613 * sqr(Ustar)) + Zstb))

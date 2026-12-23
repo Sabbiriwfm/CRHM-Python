@@ -16,10 +16,10 @@ HRU. ``MJ_DtoW``/``WtoMJ_D`` are unparenthesised macros (``1E6/86400``,
 """
 from __future__ import annotations
 
-import math
 
 import numpy as np
 
+from ..core import libm
 from ..core.cxx import f32
 from .base import Context, Module, ParamDecl
 
@@ -57,7 +57,7 @@ class Annandale(Module):
                 if rng < 0.00001:
                     self.TauAT = 0.0
                 else:
-                    self.TauAT = p["krs"][hh] * (1.0 + 2.7E-5 * p["hru_elev"][hh]) * math.pow(rng, f32(0.5))
+                    self.TauAT = p["krs"][hh] * (1.0 + 2.7E-5 * p["hru_elev"][hh]) * libm.pow(rng, f32(0.5))
                 self.QsiDT = st["QdroDext"][hh] * self.TauAT * 1E6 / 86400
             if st["QdflatE"][hh] > 1.0:
                 QsiAT = st["QdflatE"][hh] * self.TauAT
@@ -100,7 +100,7 @@ class WalmsleyWind(Module):
         st, p = ctx.state, self.p
         for hh in range(ctx.nhru):
             Smax = p["B"][hh] * p["Walmsley_Ht"][hh] / p["L"][hh]
-            S = Smax * math.exp(-p["A"][hh] * p["Zwind"][hh] / p["L"][hh])
+            S = Smax * libm.exp(-p["A"][hh] * p["Zwind"][hh] / p["L"][hh])
             st["hru_Uchange"][hh] = S * st["hru_u"][hh]
             st["hru_Uadjust"][hh] = st["hru_Uchange"][hh] + st["hru_u"][hh]
             st["WR"][hh] = st["hru_Uadjust"][hh] / st["hru_u"][hh]

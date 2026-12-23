@@ -44,6 +44,12 @@ run = run_project("my.prj", ["my.obs"], exe, "runs")
 df, units = read_output(run / "output.txt")
 ```
 
+Bit-identical results need Linux (glibc), where the references were made. On
+Windows the C library rounds `exp`, `log` and `pow` differently in the last
+bit. The Snobal modules amplify this, so a small share of their values differs
+from the reference there. The tests allow for this on Snobal projects only;
+all other modules must match within 1e-12 on every system.
+
 ## Notebooks
 
 Both run in Google Colab.

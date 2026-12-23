@@ -52,7 +52,9 @@ run, this took about twice as long as the system functions.
 
 ## Notebooks
 
-Both run in Google Colab.
+The first runs in Google Colab. The second runs directly on Windows: open it in
+Jupyter or VS Code with 64-bit Python 3.10 or newer. It downloads and compiles
+the C++ engine by itself, without Linux, WSL, Visual Studio or administrator rights.
 
 | Notebook | What it does |
 |---|---|

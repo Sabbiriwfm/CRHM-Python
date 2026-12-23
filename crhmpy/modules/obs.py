@@ -41,11 +41,10 @@ Upstream quirks reproduced on purpose (documented in docs/MODULE_STATUS.md):
 """
 from __future__ import annotations
 
-import math
 
 import numpy as np
 
-from ..core import cxx
+from ..core import cxx, libm
 from ..core.cxx import f32, sqr
 from .base import Context, Module, ParamDecl, UnsupportedModuleError
 
@@ -62,17 +61,17 @@ def estar(t):
 
 def estar_s(t: float) -> float:
     if t > 0.0:
-        return 0.611 * math.exp(17.27 * t / (t + 237.3))
-    return 0.611 * math.exp(21.88 * t / (t + 265.5))
+        return 0.611 * libm.exp(17.27 * t / (t + 237.3))
+    return 0.611 * libm.exp(21.88 * t / (t + 265.5))
 
 
 def ice_bulb(Tc: float, RH: float, Pa: float) -> float:
     """Common::Ice_Bulb - ice bulb temperature (C); Pa in kPa, RH in %."""
     Tm = cxx.Tm
     Tk = Tc + Tm
-    D = 0.0000206 * math.pow(Tk / Tm, 1.75)
+    D = 0.0000206 * libm.pow(Tk / Tm, 1.75)
     RHO = Pa * 1000.0 / (cxx.Rgas * Tk)
-    qt = cxx.em / (Pa * 1000.0) * 611.213 * math.exp(22.4422 * Tc / (Tm + Tc))
+    qt = cxx.em / (Pa * 1000.0) * 611.213 * libm.exp(22.4422 * Tc / (Tm + Tc))
     lamda = 0.000076843 * Tk + 0.003130762
     L = cxx.Lv if Tc > 0.0 else cxx.Ls
     delta = cxx.em * L * qt / (cxx.Rgas * sqr(Tk))
@@ -83,9 +82,9 @@ def harder_ratio(t: float, rh: float) -> float:
     """Rain fraction of Classobs::Harder (Harder & Pomeroy hydrometeor temperature)."""
     Tm = cxx.Tm
     Tk = t + Tm
-    D = 0.0000206 * math.pow(Tk / Tm, 1.75)
+    D = 0.0000206 * libm.pow(Tk / Tm, 1.75)
     lamda = 0.000063 * Tk + 0.00673
-    pta = 18.01528 * ((rh / 100.0) * 0.611 * math.exp((17.3 * t) / (237.3 + t))) / (0.00831441 * (t + Tm)) / 1000.0
+    pta = 18.01528 * ((rh / 100.0) * 0.611 * libm.exp((17.3 * t) / (237.3 + t))) / (0.00831441 * (t + Tm)) / 1000.0
     if t > 0.0:
         L = 1000 * (2501.0 - (2.361 * t))
     else:
@@ -94,7 +93,7 @@ def harder_ratio(t: float, rh: float) -> float:
     crit = 9999.0
 
     def g(T):
-        return (-T + Tk + (L * D / lamda) * (pta - (18.01528 * (0.611 * math.exp((17.3 * (T - Tm)) / (237.3 + (T - Tm))))
+        return (-T + Tk + (L * D / lamda) * (pta - (18.01528 * (0.611 * libm.exp((17.3 * (T - Tm)) / (237.3 + (T - Tm))))
                                                      / (0.00831441 * T) / 1000)))
     while crit > 0.0001:
         T1 = Ti1 + 0.001 * Ti1
@@ -107,7 +106,7 @@ def harder_ratio(t: float, rh: float) -> float:
     icebulb = Ti1 - Tm
     if icebulb < -10.0:
         return 0.0
-    return 1.0 / (1.0 + 2.50286 * math.pow(0.125006, icebulb))
+    return 1.0 / (1.0 + 2.50286 * libm.pow(0.125006, icebulb))
 
 
 class Obs(Module):
@@ -191,7 +190,7 @@ class Obs(Module):
         self.pptD = np.zeros(n)
         elev = p["hru_elev"]
         # 101.3f*pow((293.0f-0.0065f*hru_elev)/293.0f, 5.26f); libm pow per HRU (bit-exact)
-        st["Pa"] = np.array([f32(101.3) * math.pow((293.0 - f32(0.0065) * e) / 293.0, f32(5.26)) for e in elev])
+        st["Pa"] = np.array([f32(101.3) * libm.pow((293.0 - f32(0.0065) * e) / 293.0, f32(5.26)) for e in elev])
 
     # ------------------------------------------------------------------
     def day_functions(self, ctx: Context) -> None:
@@ -330,14 +329,14 @@ class Obs(Module):
                     if catchratio < 0.3:
                         catchratio = 0.3
                 elif c == 2:
-                    catchratio = 1.01 * math.exp(-0.09 * umean)
+                    catchratio = 1.01 * libm.exp(-0.09 * umean)
                     if catchratio > 1.0:
                         catchratio = 1.0
                 elif c == 3 and not modern:
                     if P is not None:
-                        catchratio = 1.18 * math.exp(-0.18 * st["hru_u"][hh])
+                        catchratio = 1.18 * libm.exp(-0.18 * st["hru_u"][hh])
                     if self.has["ppt"]:
-                        catchratio = math.exp(-0.2 * umean)
+                        catchratio = libm.exp(-0.2 * umean)
                     if catchratio > 1.0:
                         catchratio = 1.0
                 elif c == 3:
@@ -345,16 +344,16 @@ class Obs(Module):
                     # both assignments always run and the second one wins
                     if P is not None and st["hru_u"][hh] > 9.5:
                         st["hru_u"][hh] = 9.5
-                    catchratio = 1.18 * math.exp(-0.18 * st["hru_u"][hh])
+                    catchratio = 1.18 * libm.exp(-0.18 * st["hru_u"][hh])
                     if self.has["ppt"] and umean > 9.5:
                         umean = 9.5
-                    catchratio = math.exp(-0.2 * umean)
+                    catchratio = libm.exp(-0.2 * umean)
                     if catchratio > 1.0:
                         catchratio = 1.0
                 elif c == 4:      # modern only: Kochendorfer 2017b single-Alter
                     if st["hru_u"][hh] > 7.2:
                         st["hru_u"][hh] = 7.2
-                    catchratio = 0.728 * math.exp(-0.23 * st["hru_u"][hh]) + 0.336
+                    catchratio = 0.728 * libm.exp(-0.23 * st["hru_u"][hh]) + 0.336
                     if catchratio > 1.0:
                         catchratio = 1.0
                 else:

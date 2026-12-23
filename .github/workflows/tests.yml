@@ -8,6 +8,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.12"]
     runs-on: ${{ matrix.os }}
+    env:
+      CRHMPY_TEST_EXACT: "1"   # results must equal the C++ reference bit for bit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

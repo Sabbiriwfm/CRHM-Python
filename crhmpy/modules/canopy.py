@@ -29,7 +29,7 @@ import math
 
 import numpy as np
 
-from ..core import cxx
+from ..core import cxx, libm
 from ..core.cxx import f32, sqr
 from .base import Context, Module, ParamDecl
 
@@ -42,14 +42,14 @@ def _div(a: float, b: float) -> float:
 
 def _log(x: float) -> float:
     if x > 0.0:
-        return math.log(x)
+        return libm.log(x)
     with np.errstate(divide="ignore", invalid="ignore"):
         return float(np.log(np.float64(x)))
 
 
 def _pow(x: float, y: float) -> float:
     try:
-        return math.pow(x, y)
+        return libm.pow(x, y)
     except (ValueError, ZeroDivisionError, OverflowError):
         with np.errstate(all="ignore"):
             return float(np.power(np.float64(x), np.float64(y)))
@@ -70,15 +70,15 @@ def depth_of_snow(SWE: float) -> float:
 def Qs(P: float, tc: float) -> float:
     """Common::Qs - saturation specific humidity (kg/kg); P in kPa."""
     if tc >= 0:
-        es = 0.611213 * math.exp(17.5043 * tc / (241.3 + tc))
+        es = 0.611213 * libm.exp(17.5043 * tc / (241.3 + tc))
     else:
-        es = 0.611213 * math.exp(22.4422 * tc / (272.186 + tc))
+        es = 0.611213 * libm.exp(22.4422 * tc / (272.186 + tc))
     return 0.622 * es / P
 
 
 def pressure_kpa(elev: float) -> float:
     """101.3f*pow((293.0f-0.0065f*hru_elev)/293.0f, 5.26f)."""
-    return f32(101.3) * math.pow((293.0 - f32(0.0065) * elev) / 293.0, f32(5.26))
+    return f32(101.3) * libm.pow((293.0 - f32(0.0065) * elev) / 293.0, f32(5.26))
 
 
 class Intcp(Module):
@@ -156,8 +156,8 @@ class CanopyClearing(Module):
     @staticmethod
     def _delta(t):
         if t > 0.0:
-            return 2504.0 * math.exp(17.27 * t / (t + 237.3)) / sqr(t + 237.3)
-        return 3549.0 * math.exp(21.88 * t / (t + 265.5)) / sqr(t + 265.5)
+            return 2504.0 * libm.exp(17.27 * t / (t + 237.3)) / sqr(t + 237.3)
+        return 3549.0 * libm.exp(21.88 * t / (t + 265.5)) / sqr(t + 265.5)
 
     @staticmethod
     def _lambda(t):
@@ -207,16 +207,16 @@ class CanopyClearing(Module):
                 if Exposure < 0.0:
                     Exposure = 0.0
                 LAI_ = LAI * Exposure / Ht
-                Vf = 0.45 - 0.29 * math.log(LAI)
-                Vf_ = Vf + (1.0 - Vf) * math.sin((Ht - Exposure) / Ht * (math.pi / 2))
+                Vf = 0.45 - 0.29 * libm.log(LAI)
+                Vf_ = Vf + (1.0 - Vf) * libm.sin((Ht - Exposure) / Ht * (math.pi / 2))
                 if SolAng[hh] > 0.001:
-                    o["k"][hh] = 1.081 * SolAng[hh] * math.cos(SolAng[hh]) / math.sin(SolAng[hh])
-                    o["Tauc"][hh] = math.exp(-o["k"][hh] * LAI_)
+                    o["k"][hh] = 1.081 * SolAng[hh] * libm.cos(SolAng[hh]) / libm.sin(SolAng[hh])
+                    o["Tauc"][hh] = libm.exp(-o["k"][hh] * LAI_)
                 else:
                     o["k"][hh] = 0.0
                     o["Tauc"][hh] = 0.0
                 Kstar_H = Qsi_ * (1.0 - p["Alpha_c"][hh] - o["Tauc"][hh] * (1.0 - Albedo[hh]))
-                o["Qlisn"][hh] = (Qli_ * Vf_ + (one_m_vf_f - Vf_) * emiss_c * sbc * math.pow(T1, 4.0)
+                o["Qlisn"][hh] = (Qli_ * Vf_ + (one_m_vf_f - Vf_) * emiss_c * sbc * libm.pow(T1, 4.0)
                                   + p["B_canopy"][hh] * Kstar_H)
                 o["Qlisn_Var"][hh] = o["Qlisn"][hh]
                 o["Qsisn"][hh] = Qsi_ * o["Tauc"][hh]
@@ -229,19 +229,19 @@ class CanopyClearing(Module):
             Pa = self.Pa[hh]
             rho = Pa * 1000 / (Rgas * T1)
             U1 = hru_u[hh]
-            o["ra"][hh] = _div((math.log(p["Zref"][hh] / p["Z0snow"][hh])
-                                * math.log(p["Zwind"][hh] / p["Z0snow"][hh])) / sqr(kappa), U1)
+            o["ra"][hh] = _div((libm.log(p["Zref"][hh] / p["Z0snow"][hh])
+                                * libm.log(p["Zwind"][hh] / p["Z0snow"][hh])) / sqr(kappa), U1)
             ra = o["ra"][hh]
             qs = Qs(Pa, T1)                       # upstream passes kelvin here
             deltaX = 0.622 * Ls * qs / (Rgas * sqr(T1))
             q = (hru_rh[hh] / 100) * qs
-            Ts = T1 + _div(emiss * (Qli_ - sbc * math.pow(T1, 4.0)) + _div(Ls * (q - qs) * rho, ra),
-                           4 * emiss * sbc * math.pow(T1, 3.0) + _div((Cp + Ls * deltaX) * rho, ra))
+            Ts = T1 + _div(emiss * (Qli_ - sbc * libm.pow(T1, 4.0)) + _div(Ls * (q - qs) * rho, ra),
+                           4 * emiss * sbc * libm.pow(T1, 3.0) + _div((Cp + Ls * deltaX) * rho, ra))
             Ts -= Tm
             if Ts > 0.0 or SWE[hh] <= 0.0:
                 Ts = 0.0
             o["Ts"][hh] = Ts
-            o["Qlosn"][hh] = emiss * sbc * math.pow(Ts + Tm, 4.0)
+            o["Qlosn"][hh] = emiss * sbc * libm.pow(Ts + Tm, 4.0)
             o["Qnsn"][hh] = o["Qlisn"][hh] - o["Qlosn"][hh] + o["Qsisn"][hh] * (1.0 - Albedo[hh])
             o["Qnsn_Var"][hh] = o["Qnsn"][hh]
 
@@ -253,7 +253,7 @@ class CanopyClearing(Module):
                 o["net_rain"][hh] = hru_rain[hh]
 
             if canopy:
-                Cc = 0.29 * math.log(LAI) + 0.55
+                Cc = 0.29 * libm.log(LAI) + 0.55
                 if Cc <= 0.0:
                     Cc = 0.0
                 o["Cc"][hh] = Cc
@@ -301,13 +301,13 @@ class CanopyClearing(Module):
             o["direct_snow"][hh] += hru_snow
             o["net_snow"][hh] = o["direct_snow"][hh]
             return
-        RhoS = 67.92 + 51.25 * math.exp(t / 2.59)
+        RhoS = 67.92 + 51.25 * libm.exp(t / 2.59)
         LStar = Sbar * (0.27 + 46.0 / RhoS) * LAI
         if o["Snow_load"][hh] > LStar:
             o["direct_snow"][hh] = o["Snow_load"][hh] - LStar
             o["Snow_load"][hh] = LStar
         if Ht - 2.0 / 3.0 * Zwind > 0.0:
-            o["u_FHt"][hh] = (hru_u * math.log((Ht - 2.0 / 3.0 * Zwind) / 0.123 * Zwind)
+            o["u_FHt"][hh] = (hru_u * libm.log((Ht - 2.0 / 3.0 * Zwind) / 0.123 * Zwind)
                               / _log((Zwind - 2.0 / 3.0 * Zwind) / 0.123 * Zwind))
         else:
             o["u_FHt"][hh] = 0.0
@@ -315,9 +315,9 @@ class CanopyClearing(Module):
         if hru_snow > 0.0 and LStar > 0.0:
             if abs(hru_snow / LStar) < 50.0:
                 if o["u_FHt"][hh] <= 1.0:
-                    I1 = (LStar - o["Snow_load"][hh]) * (1.0 - math.exp(-o["Cc"][hh] * hru_snow / LStar))
+                    I1 = (LStar - o["Snow_load"][hh]) * (1.0 - libm.exp(-o["Cc"][hh] * hru_snow / LStar))
                 else:
-                    I1 = (LStar - o["Snow_load"][hh]) * (1.0 - math.exp(-hru_snow / LStar))
+                    I1 = (LStar - o["Snow_load"][hh]) * (1.0 - libm.exp(-hru_snow / LStar))
                 if I1 <= 0:
                     I1 = 0
                 o["Snow_load"][hh] += I1
@@ -332,9 +332,9 @@ class CanopyClearing(Module):
         Hs = 2.838e6
         xi2 = 1 - p["Zvent"][hh]
         windExt2 = (gamma * LAI * xi2)
-        uVent = o["u_FHt"][hh] * math.exp(-1 * windExt2)
+        uVent = o["u_FHt"][hh] * libm.exp(-1 * windExt2)
         f273 = 273.0
-        Es = f32(611.15) * math.exp(f32(22.452) * t / (t + f273))
+        Es = f32(611.15) * libm.exp(f32(22.452) * t / (t + f273))
         SvDens = Es * _M / (_R * (t + f273))
         Lamb = 6.3e-4 * (t + 273.0) + 0.0673
         Nr = 2.0 * Radius * uVent / KinVisc
@@ -344,7 +344,7 @@ class CanopyClearing(Module):
         B1 = Hs * _M / (_R * (t + f273)) - 1.0
         J = B1 / A1
         Sigma2 = st["hru_rh"][hh] / 100 - 1
-        D = 2.06e-5 * math.pow((t + f273) / f273, -1.75)
+        D = 2.06e-5 * libm.pow((t + f273) / f273, -1.75)
         C1 = 1.0 / (D * SvDens * Nu)
         Alpha = 5.0
         if self.compat == "modern":       # 18Mar2022: gamma-distribution correction removed
@@ -371,7 +371,7 @@ class CanopyClearing(Module):
         IceBulbT = t - (Vi * Hs / 1e6 / ci)
         Six_Hour_Divisor = F / 4.0
         if self.compat == "modern":       # 21Mar2022: unloading rate coefficient U
-            c = -1 * math.log(0.678) / ((24 * 7 * F) // 24)
+            c = -1 * libm.log(0.678) / ((24 * 7 * F) // 24)
         else:
             c = 0.678 / ((24 * 7 * 24) // F)      # integer division in C++
         if IceBulbT >= p["unload_t_water"][hh]:

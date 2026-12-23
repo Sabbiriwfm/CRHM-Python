@@ -19,6 +19,10 @@ and `SmithCreek_compiled_daily_ppt_1Jan1953-30Oct2007.obs`; project files are
 derived from the upstream `badlake.prj` and `Brandon_all_wetland_hru_0_pct.prj`.
 `legacy/v1.20/ClassMuskingum.*` and `ClassClark.*` are verbatim upstream files.
 
+`crhmpy/core/libm.py` and `crhmpy/core/_libm_tables.py` are translated from the
+GNU C Library 2.39 (`sysdeps/ieee754/dbl-64`), Copyright (C) 2001-2024 Free
+Software Foundation, Inc., licensed under LGPL-2.1-or-later.
+
 CRHM-Python as a whole is distributed under GPL-3.0-or-later (see LICENSE).
 Earlier snapshots of this repository carried the Unlicense; that dedication was
 not valid for the GPL-derived parts and is withdrawn from v1.21 on.

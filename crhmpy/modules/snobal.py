@@ -61,6 +61,7 @@ import math
 
 import numpy as np
 
+from ..core import libm
 from ..core.cxx import f32, sqr
 from .base import Context, Module, ParamDecl, UnsupportedModuleError
 from .canopy import _log, _pow, depth_of_snow
@@ -111,7 +112,7 @@ DEFAULT_NORMAL_THRESHOLD = 60.0
 DEFAULT_MEDIUM_THRESHOLD = 10.0
 DEFAULT_SMALL_THRESHOLD = 1.0
 
-_L10 = math.log(1.e1)
+_L10 = libm.log(1.e1)
 # historical satw float literals
 _f502808 = f32(5.02808)
 _f11344e1 = f32(1.1344e1)
@@ -127,7 +128,7 @@ def EVAP(air_d, k, q_dif, z_dif):
 
 
 def DIFFUS(pa, ts):
-    return ((0.65 * (SEA_LEVEL / (pa)) * math.pow(((ts) / FREEZE), 14.0)) * (0.01 * 0.01))
+    return ((0.65 * (SEA_LEVEL / (pa)) * libm.pow(((ts) / FREEZE), 14.0)) * (0.01 * 0.01))
 
 
 def LH_VAP(t):
@@ -190,21 +191,21 @@ def _cdiv(a: float, b: float) -> float:
 def satw_historical(tk: float) -> float:
     if tk <= 0.:
         raise SnobalTerminate("satw temperature <= 0.0")
-    x = (-7.90298 * (BOIL / tk - 1.0) + _f502808 * math.log(BOIL / tk) / _L10
-         - 1.3816e-7 * (math.pow(1.0e1, _f11344e1 * (1.0 - tk / BOIL)) - 1.0)
-         + 8.1328e-3 * (math.pow(1.0e1, _fm349149 * (BOIL / tk - 1.0)) - 1.0)
-         + math.log(SEA_LEVEL) / _L10)
-    return math.pow(1.0e1, x)
+    x = (-7.90298 * (BOIL / tk - 1.0) + _f502808 * libm.log(BOIL / tk) / _L10
+         - 1.3816e-7 * (libm.pow(1.0e1, _f11344e1 * (1.0 - tk / BOIL)) - 1.0)
+         + 8.1328e-3 * (libm.pow(1.0e1, _fm349149 * (BOIL / tk - 1.0)) - 1.0)
+         + libm.log(SEA_LEVEL) / _L10)
+    return libm.pow(1.0e1, x)
 
 
 def satw_modern(tk: float) -> float:
     if tk <= 0.:
         raise SnobalTerminate("satw temperature <= 0.0")
-    x = (-7.90298 * (BOIL / tk - 1.0) + 5.02808 * math.log(BOIL / tk) / _L10
-         - 1.3816e-7 * (math.pow(1.0e1, 1.1344e1 * (1.0 - tk / BOIL)) - 1.0)
-         + 8.1328e-3 * (math.pow(1.0e1, -3.49149 * (BOIL / tk - 1.0)) - 1.0)
-         + math.log(SEA_LEVEL) / _L10)
-    return math.pow(1.0e1, x)
+    x = (-7.90298 * (BOIL / tk - 1.0) + 5.02808 * libm.log(BOIL / tk) / _L10
+         - 1.3816e-7 * (libm.pow(1.0e1, 1.1344e1 * (1.0 - tk / BOIL)) - 1.0)
+         + 8.1328e-3 * (libm.pow(1.0e1, -3.49149 * (BOIL / tk - 1.0)) - 1.0)
+         + libm.log(SEA_LEVEL) / _L10)
+    return libm.pow(1.0e1, x)
 
 
 def psi(zeta: float, code: int) -> float:
@@ -215,9 +216,9 @@ def psi(zeta: float, code: int) -> float:
     elif zeta < 0:
         x = math.sqrt(math.sqrt(1.0 - BETA_U * zeta))
         if code == SM:
-            return (2.0 * math.log((1.0 + x) / 2.0) + math.log((1.0 + x * x) / 2.0)
-                    - 2.0 * math.atan(x) + (math.pi / 2))
-        return 2.0 * math.log((1.0 + x * x) / 2.0)
+            return (2.0 * libm.log((1.0 + x) / 2.0) + libm.log((1.0 + x * x) / 2.0)
+                    - 2.0 * libm.atan(x) + (math.pi / 2))
+        return 2.0 * libm.log((1.0 + x * x) / 2.0)
     return 0.0
 
 
@@ -352,7 +353,7 @@ class SnobalCRHM(Module):
         # ClassSnobalBase::init
         P_a, T_s, T_s_0, T_s_l, rho = st["P_a"], st["T_s"], st["T_s_0"], st["T_s_l"], st["rho"]
         for hh in range(n):
-            P_a[hh] = f32(101.3) * math.pow((293.0 - f32(0.0065) * p["hru_elev"][hh]) / 293.0, f32(5.26)) * 1000.0
+            P_a[hh] = f32(101.3) * libm.pow((293.0 - f32(0.0065) * p["hru_elev"][hh]) / 293.0, f32(5.26)) * 1000.0
             T_s[hh] = T_s_0[hh] = T_s_l[hh] = -75.0
             rho[hh] = 218.0
             # every other value starts at 0 (explicitly or as a fresh declared variable)
@@ -722,7 +723,7 @@ class SnobalCRHM(Module):
 
     def _net_rad(self):
         v = self.v
-        v.R_n = v.S_n + (v.I_lw - SNOW_EMISSIVITY * STEF_BOLTZ * math.pow(v.T_s_0, 4.0))
+        v.R_n = v.S_n + (v.I_lw - SNOW_EMISSIVITY * STEF_BOLTZ * libm.pow(v.T_s_0, 4.0))
 
     def _h_le(self):
         v, p, hh = self.v, self.p, self.hh
@@ -1034,8 +1035,8 @@ class SnobalCRHM(Module):
             raise SnobalTerminate("sati temperature <= 0.0")
         if tk > FREEZE:
             return self.satw(tk)
-        x = math.pow(1.e1, -9.09718 * ((FREEZE / tk) - 1.0) - 3.56654 * math.log(FREEZE / tk) / _L10
-                     + 8.76793e-1 * (1.0 - (tk / FREEZE)) + math.log(6.1071) / _L10)
+        x = libm.pow(1.e1, -9.09718 * ((FREEZE / tk) - 1.0) - 3.56654 * libm.log(FREEZE / tk) / _L10
+                     + 8.76793e-1 * (1.0 - (tk / FREEZE)) + libm.log(6.1071) / _L10)
         return x * 1.e2
 
     def efcon(self, k, t, p):
@@ -1074,9 +1075,9 @@ class SnobalCRHM(Module):
         g = GRAVITY
         cp = CP_AIR
         d0 = 2.0 * PAESCHKE * z0 / 3.0
-        ltsm = math.log((zu - d0) / z0)
-        ltsh = math.log((za - d0) / z0)
-        ltsv = math.log((zq - d0) / z0)
+        ltsm = libm.log((zu - d0) / z0)
+        ltsh = libm.log((za - d0) / z0)
+        ltsv = libm.log((zq - d0) / z0)
         qa = SPEC_HUM(ea, press)
         qs = SPEC_HUM(es, press)
         ta += DALR * za

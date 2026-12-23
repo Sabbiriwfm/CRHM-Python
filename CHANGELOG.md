@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* Same results on every system: `crhmpy.core.libm` reproduces the glibc maths
+  functions bit for bit where the C library is not glibc (Windows, macOS).
+  Before this, `SnobalCRHM` runs on Windows could differ from the reference,
+  because its adaptive time step amplifies last-bit differences.
+
 ## 1.40-alpha (2026-12-19)
 
 Cumulative release after 1.30 (no intermediate releases).

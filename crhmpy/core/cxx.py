@@ -12,6 +12,8 @@ import math
 
 import numpy as np
 
+from . import libm
+
 
 def f32(x: float) -> float:
     """Value of a C++ ``float`` literal after promotion to ``double``."""
@@ -66,8 +68,8 @@ def sqr(x):
 # NumPy's vectorised ``power``/``exp``/``log``/``sin``... use their own SIMD
 # implementations, which differ from the C library (glibc) in the last bit for
 # a few percent of arguments.  CRHM calls the C library per HRU, so the
-# translations use these wrappers (Python's ``math`` module calls the C
-# library) to reproduce it bit for bit.  Domain and range errors return what
+# translations use these wrappers around ``crhmpy.core.libm`` (glibc, or its
+# Python translation on other systems) to reproduce it bit for bit.  Domain and range errors return what
 # C returns (NaN, +-inf) instead of raising.
 
 def _c1(f):
@@ -90,8 +92,8 @@ def _c2(f):
     return g
 
 
-_NP = {math.exp: "exp", math.log: "log", math.log10: "log10", math.sin: "sin", math.cos: "cos",
-       math.acos: "arccos", math.asin: "arcsin", math.atan: "arctan", math.tan: "tan"}
+_NP = {libm.exp: "exp", libm.log: "log", libm.log10: "log10", libm.sin: "sin", libm.cos: "cos",
+       libm.acos: "arccos"}
 _V = {}
 
 
@@ -107,10 +109,10 @@ def _vec(name, f, nin):
     return h
 
 
-cexp = _vec("cexp", _c1(math.exp), 1)
-clog = _vec("clog", _c1(math.log), 1)
-clog10 = _vec("clog10", _c1(math.log10), 1)
-csin = _vec("csin", _c1(math.sin), 1)
-ccos = _vec("ccos", _c1(math.cos), 1)
-cacos = _vec("cacos", _c1(math.acos), 1)
-cpow = _vec("cpow", _c2(math.pow), 2)
+cexp = _vec("cexp", _c1(libm.exp), 1)
+clog = _vec("clog", _c1(libm.log), 1)
+clog10 = _vec("clog10", _c1(libm.log10), 1)
+csin = _vec("csin", _c1(libm.sin), 1)
+ccos = _vec("ccos", _c1(libm.cos), 1)
+cacos = _vec("cacos", _c1(libm.acos), 1)
+cpow = _vec("cpow", _c2(libm.pow), 2)

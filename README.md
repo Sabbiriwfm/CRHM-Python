@@ -22,7 +22,7 @@ C++ engine numerically.
 git clone https://github.com/Sabbiriwfm/CRHM-Python.git
 cd CRHM-Python
 pip install -r requirements.txt
-python -m pytest            # 87 tests; one runs only with a compiled engine (CRHM_EXE, CRHM_UPSTREAM)
+python -m pytest            # 103 tests; one runs only with a compiled engine (CRHM_EXE, CRHM_UPSTREAM)
 ```
 
 Independent Python run (projects whose modules are all translated; `check_supported` lists what is missing):
@@ -44,13 +44,11 @@ run = run_project("my.prj", ["my.obs"], exe, "runs")
 df, units = read_output(run / "output.txt")
 ```
 
-Bit-identical results need Linux (glibc), where the references were made. On
-Windows the C library rounds `exp`, `log` and `pow` differently in the last
-bit. Snobal (`SnobalCRHM`) amplifies this: most values still agree closely, but
-when a thin snow layer melts out one step earlier or later, single values can
-differ clearly. The tests allow for this on projects that use Snobal, where at
-most 5 % of a variable's values may differ by more than one millionth of its
-largest value. All other projects must match within 1e-12 on every system.
+The Python engine gives the same results on Windows as on Linux. The C
+libraries of the two systems round `exp`, `log`, `pow` and similar functions
+differently in the last bit, so outside Linux `crhmpy` uses its own bit-exact
+translation of the glibc functions ([libm.py](crhmpy/core/libm.py)). This makes
+runs there somewhat slower.
 
 ## Notebooks
 

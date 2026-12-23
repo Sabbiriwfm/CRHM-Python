@@ -1,0 +1,34 @@
+{
+  "name": "D_daily",
+  "modules": [
+    "global",
+    "calcsun#2",
+    "longVt#1"
+  ],
+  "forced": [
+    "hru_t",
+    "hru_ea",
+    "hru_rh"
+  ],
+  "compare": [
+    "QdroD",
+    "QdroDext",
+    "QdfoD",
+    "Qdro",
+    "Qdfo",
+    "Qdflat",
+    "QdflatE",
+    "QdflatD",
+    "SolAng",
+    "SunMax",
+    "cosxs",
+    "cosxsflat",
+    "hru_SunAct",
+    "tau",
+    "Qli_Var",
+    "QliVt_Var"
+  ],
+  "notes": "Daily timestep (Freq=1, decimal TDateTime obs) with the 9-HRU geometry; calcsun#2; longVt#1.",
+  "independent": false,
+  "steps": 365
+}

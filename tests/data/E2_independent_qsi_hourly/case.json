@@ -1,0 +1,23 @@
+{
+  "name": "E2_independent_qsi_hourly",
+  "modules": [],
+  "forced": [],
+  "compare": [
+    "QdroD",
+    "QdroDext",
+    "QdfoD",
+    "Qdro",
+    "Qdfo",
+    "Qdflat",
+    "QdflatE",
+    "QdflatD",
+    "SolAng",
+    "SunMax",
+    "cosxs",
+    "cosxsflat",
+    "hru_SunAct"
+  ],
+  "notes": "Independent run: basin+global+calcsun#1 (Qsi daily total), 9 HRUs, 1973-1975.",
+  "independent": true,
+  "steps": 1080
+}

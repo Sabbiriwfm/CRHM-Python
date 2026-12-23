@@ -1,0 +1,30 @@
+{
+  "name": "O8_rain_snow_obs2",
+  "modules": [],
+  "forced": [],
+  "compare": [
+    "hru_t",
+    "hru_rh",
+    "hru_ea",
+    "hru_estar",
+    "hru_u",
+    "hru_p",
+    "hru_rain",
+    "hru_snow",
+    "Pa",
+    "cumhru_rain",
+    "cumhru_snow",
+    "cumhru_snow_meas",
+    "hru_tmax",
+    "hru_tmin",
+    "hru_tmean",
+    "hru_eamean",
+    "hru_umean",
+    "hru_rhmean",
+    "hru_newsnow"
+  ],
+  "notes": "obs#2 (obs_rain/obs_snow through HRU_OBS row 4), 12 HRUs, 2 stations, hourly.",
+  "independent": true,
+  "steps": 720,
+  "reference": "crhmcode 72c845a9, 17-digit output"
+}

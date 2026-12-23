@@ -1,0 +1,32 @@
+{
+  "name": "M1_catch_kochendorfer",
+  "modules": [],
+  "forced": [],
+  "forced_inputs": [],
+  "compare": [
+    "hru_t",
+    "hru_rh",
+    "hru_ea",
+    "hru_estar",
+    "hru_u",
+    "hru_p",
+    "hru_rain",
+    "hru_snow",
+    "Pa",
+    "cumhru_rain",
+    "cumhru_snow",
+    "cumhru_snow_meas",
+    "hru_tmax",
+    "hru_tmin",
+    "hru_tmean",
+    "hru_eamean",
+    "hru_umean",
+    "hru_rhmean",
+    "hru_newsnow"
+  ],
+  "notes": "Modern-only: O4 inputs with catchadjust = 4 (Kochendorfer) on five HRUs.",
+  "independent": true,
+  "steps": 720,
+  "compat": "modern",
+  "reference": "crhmcode a41bf5af, 17-digit output"
+}

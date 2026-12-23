@@ -1,0 +1,820 @@
+{
+  "A_badlake_hourly": {
+    "notes": "Upstream Bad Lake project (3 HRUs, 1973-1976, hourly); calcsun uses SunAct; longVt#0 (Qsi daily mean).",
+    "modules": [
+      "global",
+      "calcsun",
+      "longVt",
+      "netall"
+    ],
+    "forced": [
+      "hru_t",
+      "hru_ea",
+      "hru_rh",
+      "Albedo"
+    ],
+    "steps": 26280,
+    "nhru": 3,
+    "first": "1973-01-01T01:00",
+    "last": "1976-01-01T00:00",
+    "seconds_cxx": 2.45,
+    "seconds_python": 4.82,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 2.7319142038515527e-16,
+        "n": 78840,
+        "exact": 0.9452054794520548
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 1.3322676295501878e-15,
+        "max_rel": 3.693281538249047e-16,
+        "n": 78840,
+        "exact": 0.8712328767123287
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 1.22367484034759e-14,
+        "n": 78840,
+        "exact": 0.967351598173516
+      },
+      "Qdfo": {
+        "max_abs": 4.263256414560601e-14,
+        "max_rel": 6.235463539206795e-16,
+        "n": 78840,
+        "exact": 0.9430365296803653
+      },
+      "Qdflat": {
+        "max_abs": 3.410605131648481e-13,
+        "max_rel": 5.413666425102092e-16,
+        "n": 78840,
+        "exact": 0.9761415525114155
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.1877013488155705e-16,
+        "n": 78840,
+        "exact": 0.9452054794520548
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 2.9401482014949685e-15,
+        "n": 78840,
+        "exact": 0.9311643835616439
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 78840,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 6.129827547978104e-16,
+        "n": 78840,
+        "exact": 0.924923896499239
+      },
+      "QliVt_Var": {
+        "max_abs": 1.7053025658242404e-13,
+        "max_rel": 5.742410052856655e-16,
+        "n": 78840,
+        "exact": 0.9404870624048707
+      },
+      "net": {
+        "max_abs": 1.3322676295501878e-15,
+        "max_rel": 7.194675866461754e-14,
+        "n": 78840,
+        "exact": 0.939294774226281
+      },
+      "Rn": {
+        "max_abs": 5.551115123125783e-16,
+        "max_rel": 7.18798496979447e-14,
+        "n": 78840,
+        "exact": 0.9414129883307966
+      },
+      "netD": {
+        "max_abs": 5.329070518200751e-15,
+        "max_rel": 6.275924241881024e-14,
+        "n": 78840,
+        "exact": 0.8535768645357686
+      },
+      "RnD": {
+        "max_abs": 1.7763568394002505e-15,
+        "max_rel": 4.189745999208829e-13,
+        "n": 78840,
+        "exact": 0.8417047184170472
+      },
+      "RnD_POS": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 5.685707585705991e-15,
+        "n": 78840,
+        "exact": 0.8380517503805175
+      },
+      "cum_net": {
+        "max_abs": 1.1368683772161603e-13,
+        "max_rel": 2.751646805925573e-15,
+        "n": 78840,
+        "exact": 0.9917808219178083
+      }
+    }
+  },
+  "B_geometry_hourly": {
+    "notes": "9 HRUs spanning latitude -60..85, slope 0..60, all aspects, elevation 0..4000 m, Time_Offset -6..3 h; calcsun#0 without SunAct (Qsi fallback); longVt#1 (QsiDObs).",
+    "modules": [
+      "global",
+      "calcsun",
+      "longVt#1"
+    ],
+    "forced": [
+      "hru_t",
+      "hru_ea",
+      "hru_rh"
+    ],
+    "steps": 17520,
+    "nhru": 9,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "seconds_cxx": 1.81,
+    "seconds_python": 5.28,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 1.416227278821767e-15,
+        "n": 157680,
+        "exact": 0.891324200913242
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 6.413922154966936e-16,
+        "n": 157680,
+        "exact": 0.7771689497716895
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 3.414856122782706e-14,
+        "n": 157680,
+        "exact": 0.947767630644343
+      },
+      "Qdfo": {
+        "max_abs": 5.684341886080802e-14,
+        "max_rel": 1.358128833702683e-15,
+        "n": 157680,
+        "exact": 0.8914890918315576
+      },
+      "Qdflat": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 6.090600051130594e-16,
+        "n": 157680,
+        "exact": 0.95318366311517
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.949540227580085e-16,
+        "n": 157680,
+        "exact": 0.9187214611872146
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 4.8636373416441525e-14,
+        "n": 157680,
+        "exact": 0.929134956874683
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 1.0658141036401503e-14,
+        "max_rel": 1.671742174819429e-13,
+        "n": 157680,
+        "exact": 0.8940639269406393
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 2.9103830456733704e-11,
+        "max_rel": 6.624012865005147e-16,
+        "n": 157680,
+        "exact": 0.9242770167427702
+      },
+      "QliVt_Var": {
+        "max_abs": 1.4551915228366852e-11,
+        "max_rel": 4.012203832958022e-14,
+        "n": 157680,
+        "exact": 0.9430872653475393
+      }
+    }
+  },
+  "C_badlake_3hourly": {
+    "notes": "Bad Lake chain at 3-hourly (Freq=8); calcsun#1 (Qsi daily total); longVt#3 (Qli observation).",
+    "modules": [
+      "global",
+      "calcsun#1",
+      "longVt#3",
+      "netall"
+    ],
+    "forced": [
+      "hru_t",
+      "hru_ea",
+      "hru_rh",
+      "Albedo"
+    ],
+    "steps": 8760,
+    "nhru": 3,
+    "first": "1973-01-01T03:00",
+    "last": "1976-01-01T00:00",
+    "seconds_cxx": 0.84,
+    "seconds_python": 2.95,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 3.552713678800501e-15,
+        "max_rel": 3.069061187850146e-16,
+        "n": 26280,
+        "exact": 0.9260273972602739
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 8.881784197001252e-16,
+        "max_rel": 3.9495404263561584e-16,
+        "n": 26280,
+        "exact": 0.863013698630137
+      },
+      "Qdro": {
+        "max_abs": 2.2737367544323206e-13,
+        "max_rel": 1.22367484034759e-14,
+        "n": 26280,
+        "exact": 0.9527397260273973
+      },
+      "Qdfo": {
+        "max_abs": 3.552713678800501e-14,
+        "max_rel": 5.757693020913504e-16,
+        "n": 26280,
+        "exact": 0.9393835616438356
+      },
+      "Qdflat": {
+        "max_abs": 3.410605131648481e-13,
+        "max_rel": 4.3595795193351204e-16,
+        "n": 26280,
+        "exact": 0.9660958904109589
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 2.875761733007485e-16,
+        "n": 26280,
+        "exact": 0.9424657534246575
+      },
+      "SolAng": {
+        "max_abs": 3.3306690738754696e-16,
+        "max_rel": 2.9401482014949685e-15,
+        "n": 26280,
+        "exact": 0.9154109589041096
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 5.329070518200751e-15,
+        "max_rel": 1.1921980420511903e-15,
+        "n": 26280,
+        "exact": 0.9269406392694064
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 26280,
+        "exact": 1.0
+      },
+      "QliVt_Var": {
+        "max_abs": 5.684341886080802e-14,
+        "max_rel": 2.084270309921189e-16,
+        "n": 26280,
+        "exact": 0.9845890410958904
+      },
+      "net": {
+        "max_abs": 3.552713678800501e-15,
+        "max_rel": 7.10791621059743e-13,
+        "n": 26280,
+        "exact": 0.8871004566210046
+      },
+      "Rn": {
+        "max_abs": 1.3322676295501878e-15,
+        "max_rel": 7.108352038086435e-13,
+        "n": 26280,
+        "exact": 0.8916286149162862
+      },
+      "netD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 2.1603871492375102e-14,
+        "n": 26280,
+        "exact": 0.7905631659056317
+      },
+      "RnD": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 8.289668336434937e-14,
+        "n": 26280,
+        "exact": 0.8006088280060882
+      },
+      "RnD_POS": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 8.856639413317312e-15,
+        "n": 26280,
+        "exact": 0.8471841704718417
+      },
+      "cum_net": {
+        "max_abs": 9.094947017729282e-13,
+        "max_rel": 4.3558554792774497e-13,
+        "n": 26280,
+        "exact": 0.22530441400304413
+      }
+    }
+  },
+  "D_daily": {
+    "notes": "Daily timestep (Freq=1, decimal TDateTime obs) with the 9-HRU geometry; calcsun#2; longVt#1.",
+    "modules": [
+      "global",
+      "calcsun#2",
+      "longVt#1"
+    ],
+    "forced": [
+      "hru_t",
+      "hru_ea",
+      "hru_rh"
+    ],
+    "steps": 730,
+    "nhru": 9,
+    "first": "1973-01-01T00:00",
+    "last": "1974-12-31T00:00",
+    "seconds_cxx": 0.22,
+    "seconds_python": 4.3,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 1.0658141036401503e-14,
+        "max_rel": 1.4162272788217672e-15,
+        "n": 6570,
+        "exact": 0.884627092846271
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 6.318764519562916e-16,
+        "n": 6570,
+        "exact": 0.7856925418569254
+      },
+      "Qdro": {
+        "max_abs": 1.1368683772161603e-13,
+        "max_rel": 1.4683444426824082e-15,
+        "n": 6570,
+        "exact": 0.9013698630136986
+      },
+      "Qdfo": {
+        "max_abs": 3.552713678800501e-14,
+        "max_rel": 6.96001147083757e-16,
+        "n": 6570,
+        "exact": 0.8042617960426179
+      },
+      "Qdflat": {
+        "max_abs": 1.7053025658242404e-13,
+        "max_rel": 5.04291441722499e-16,
+        "n": 6570,
+        "exact": 0.9187214611872146
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.1807261510806416e-16,
+        "n": 6570,
+        "exact": 0.9047184170471841
+      },
+      "SolAng": {
+        "max_abs": 1.3877787807814457e-16,
+        "max_rel": 1.128015113840743e-15,
+        "n": 6570,
+        "exact": 0.8669710806697108
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 1.0658141036401503e-14,
+        "max_rel": 4.317916014403875e-14,
+        "n": 6570,
+        "exact": 0.8856925418569254
+      },
+      "tau": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "Qli_Var": {
+        "max_abs": 1.8189894035458565e-12,
+        "max_rel": 4.874400763017057e-16,
+        "n": 6570,
+        "exact": 0.9315068493150684
+      },
+      "QliVt_Var": {
+        "max_abs": 9.094947017729282e-13,
+        "max_rel": 1.7240655234917652e-15,
+        "n": 6570,
+        "exact": 0.9474885844748858
+      }
+    }
+  },
+  "E1_independent_sunact_hourly": {
+    "notes": "Independent run: basin+global+calcsun#0 with SunAct observations (upstream badlake.obs), 9 HRUs, 1973-1976.",
+    "independent": true,
+    "steps": 26280,
+    "nhru": 9,
+    "first": "1973-01-01T01:00",
+    "last": "1976-01-01T00:00",
+    "seconds_python": 7.13,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 1.416227278821767e-15,
+        "n": 236520,
+        "exact": 0.891324200913242
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 236520,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 6.413922154966936e-16,
+        "n": 236520,
+        "exact": 0.7771689497716895
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 3.414856122782706e-14,
+        "n": 236520,
+        "exact": 0.947767630644343
+      },
+      "Qdfo": {
+        "max_abs": 5.684341886080802e-14,
+        "max_rel": 1.358128833702683e-15,
+        "n": 236520,
+        "exact": 0.8914890918315576
+      },
+      "Qdflat": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 6.090600051130594e-16,
+        "n": 236520,
+        "exact": 0.95318366311517
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 236520,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.949540227580085e-16,
+        "n": 236520,
+        "exact": 0.9187214611872146
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 4.8636373416441525e-14,
+        "n": 236520,
+        "exact": 0.929134956874683
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 236520,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 236520,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 236520,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 236520,
+        "exact": 1.0
+      }
+    }
+  },
+  "E2_independent_qsi_hourly": {
+    "notes": "Independent run: basin+global+calcsun#1 (Qsi daily total), 9 HRUs, 1973-1975.",
+    "independent": true,
+    "steps": 17520,
+    "nhru": 9,
+    "first": "1973-01-01T01:00",
+    "last": "1975-01-01T00:00",
+    "seconds_python": 5.93,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 7.105427357601002e-15,
+        "max_rel": 1.416227278821767e-15,
+        "n": 157680,
+        "exact": 0.891324200913242
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 6.413922154966936e-16,
+        "n": 157680,
+        "exact": 0.7771689497716895
+      },
+      "Qdro": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 3.414856122782706e-14,
+        "n": 157680,
+        "exact": 0.947767630644343
+      },
+      "Qdfo": {
+        "max_abs": 5.684341886080802e-14,
+        "max_rel": 1.358128833702683e-15,
+        "n": 157680,
+        "exact": 0.8914890918315576
+      },
+      "Qdflat": {
+        "max_abs": 4.547473508864641e-13,
+        "max_rel": 6.090600051130594e-16,
+        "n": 157680,
+        "exact": 0.95318366311517
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.949540227580085e-16,
+        "n": 157680,
+        "exact": 0.9187214611872146
+      },
+      "SolAng": {
+        "max_abs": 4.440892098500626e-16,
+        "max_rel": 4.8636373416441525e-14,
+        "n": 157680,
+        "exact": 0.929134956874683
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 157680,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 1.0658141036401503e-14,
+        "max_rel": 1.671742174819429e-13,
+        "n": 157680,
+        "exact": 0.8940639269406393
+      }
+    }
+  },
+  "E3_independent_daily": {
+    "notes": "Independent run, daily timestep: basin+global+calcsun#2 (QsiD_Obs), 9 HRUs, 1973-1975.",
+    "independent": true,
+    "steps": 730,
+    "nhru": 9,
+    "first": "1973-01-01T00:00",
+    "last": "1974-12-31T00:00",
+    "seconds_python": 4.12,
+    "passed": true,
+    "variables": {
+      "QdroD": {
+        "max_abs": 1.0658141036401503e-14,
+        "max_rel": 1.4162272788217672e-15,
+        "n": 6570,
+        "exact": 0.884627092846271
+      },
+      "QdroDext": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "QdfoD": {
+        "max_abs": 2.6645352591003757e-15,
+        "max_rel": 6.318764519562916e-16,
+        "n": 6570,
+        "exact": 0.7856925418569254
+      },
+      "Qdro": {
+        "max_abs": 1.1368683772161603e-13,
+        "max_rel": 1.4683444426824082e-15,
+        "n": 6570,
+        "exact": 0.9013698630136986
+      },
+      "Qdfo": {
+        "max_abs": 3.552713678800501e-14,
+        "max_rel": 6.96001147083757e-16,
+        "n": 6570,
+        "exact": 0.8042617960426179
+      },
+      "Qdflat": {
+        "max_abs": 1.7053025658242404e-13,
+        "max_rel": 5.04291441722499e-16,
+        "n": 6570,
+        "exact": 0.9187214611872146
+      },
+      "QdflatE": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "QdflatD": {
+        "max_abs": 1.4210854715202004e-14,
+        "max_rel": 4.1807261510806416e-16,
+        "n": 6570,
+        "exact": 0.9047184170471841
+      },
+      "SolAng": {
+        "max_abs": 1.3877787807814457e-16,
+        "max_rel": 1.128015113840743e-15,
+        "n": 6570,
+        "exact": 0.8669710806697108
+      },
+      "SunMax": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "cosxs": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "cosxsflat": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "n": 6570,
+        "exact": 1.0
+      },
+      "hru_SunAct": {
+        "max_abs": 1.0658141036401503e-14,
+        "max_rel": 4.317916014403875e-14,
+        "n": 6570,
+        "exact": 0.8856925418569254
+      }
+    }
+  }
+}

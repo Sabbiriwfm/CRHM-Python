@@ -1,0 +1,42 @@
+{
+  "name": "C_badlake_3hourly",
+  "modules": [
+    "global",
+    "calcsun#1",
+    "longVt#3",
+    "netall"
+  ],
+  "forced": [
+    "hru_t",
+    "hru_ea",
+    "hru_rh",
+    "Albedo"
+  ],
+  "compare": [
+    "QdroD",
+    "QdroDext",
+    "QdfoD",
+    "Qdro",
+    "Qdfo",
+    "Qdflat",
+    "QdflatE",
+    "QdflatD",
+    "SolAng",
+    "SunMax",
+    "cosxs",
+    "cosxsflat",
+    "hru_SunAct",
+    "tau",
+    "Qli_Var",
+    "QliVt_Var",
+    "net",
+    "Rn",
+    "netD",
+    "RnD",
+    "RnD_POS",
+    "cum_net"
+  ],
+  "notes": "Bad Lake chain at 3-hourly (Freq=8); calcsun#1 (Qsi daily total); longVt#3 (Qli observation).",
+  "independent": false,
+  "steps": 360
+}

@@ -47,8 +47,8 @@ df, units = read_output(run / "output.txt")
 The Python engine gives the same results on Windows as on Linux. The C
 libraries of the two systems round `exp`, `log`, `pow` and similar functions
 differently in the last bit, so outside Linux `crhmpy` uses its own bit-exact
-translation of the glibc functions ([libm.py](crhmpy/core/libm.py)). This makes
-runs there somewhat slower.
+translation of the glibc functions ([libm.py](crhmpy/core/libm.py)). In a test
+run, this took about twice as long as the system functions.
 
 ## Notebooks
 

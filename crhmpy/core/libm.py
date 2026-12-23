@@ -8,7 +8,8 @@ bit, and Snobal's adaptive time step can amplify that.
 On glibc this module simply uses Python's ``math`` functions. Elsewhere it
 uses the Python translations below, which reproduce the FMA versions of glibc
 2.39 bit for bit, including the order in which the compiler combined
-multiplications and additions. They are slower than the C functions.
+multiplications and additions. They are slower than the C functions, so runs take
+about twice as long.
 Set the environment variable ``CRHMPY_LIBM`` to ``python`` or ``system`` to
 force one or the other.
 
@@ -26,6 +27,7 @@ import os
 import platform
 import struct
 from fractions import Fraction
+from functools import lru_cache
 
 from . import _libm_tables as _tab
 
@@ -426,10 +428,249 @@ def _atan(x):
     return math.copysign(y, x)
 
 
+# --- the same functions without FMA instructions
+#
+# Python before 3.13 has no fast FMA: calling the C function through ctypes makes the functions
+# above about ten times slower. These versions calculate the result as (large part) + (small part)
+# with ordinary arithmetic. The small part differs from the FMA one by less than a known limit d.
+# If adding (small - d) and (small + d) to the large part rounds to the same number, that number is
+# also the result of the FMA version. Otherwise, in a few percent of the calls, the exact version
+# above is used.
+
+# At least four times the smallest value that gave no wrong result for millions of random arguments.
+_DEXP, _DPOW, _DLOG, _DLOG1, _DTRIG = 2.0 ** -58, 2.0 ** -57, 2.0 ** -58, 2.0 ** -48, 2.0 ** -57
+_SPLIT = 134217729.0                               # 2^27 + 1
+
+
+def _inverse_table(invc):
+    """1/invc as the sum of two doubles."""
+    hi = tuple(1.0 / v for v in invc)
+    return hi, tuple(float(1 / Fraction(v) - Fraction(h)) for v, h in zip(invc, hi))
+
+
+_LOG_CHI, _LOG_CLO = _inverse_table(_LOG_INVC)
+
+
+def _exp_fast(x, _ldexp=math.ldexp):
+    if not _TINY <= abs(x) < 512.0:
+        return _exp(x)
+    kd = (_INVLN2N * x + _SHIFT) - _SHIFT
+    r = x + kd * _NLN2HI + kd * _NLN2LO
+    k = int(kd)
+    i = k & 127
+    r2 = r * r
+    t = _EXP_TAIL[i] + r + r2 * (_C2 + r * _C3) + r2 * r2 * (_C4 + r * _C5)
+    s = _EXP_SCALE[i]
+    y = s + s * (t - _DEXP)
+    if y == s + s * (t + _DEXP):
+        return _ldexp(y, k >> 7)
+    return _exp(x)
+
+
+def _log_fast(x):
+    if _LOG_LO <= x < _LOG_HI:
+        r = x - 1.0
+        r2 = r * r
+        r3 = r * r2
+        p = r3 * (_B1 + r * _B2 + r2 * _B3 + r3 * (_B4 + r * _B5 + r2 * _B6 + r3 * (_B7 + r * _B8 + r2 * _B9 + r3 * _B10)))
+        w = r * 134217728.0
+        rhi = r + w - w
+        rlo = r - rhi
+        w = rhi * rhi * _B0
+        hi = r + w
+        lo = r - hi + w + _B0 * rlo * (rhi + r) + p
+        d = _DLOG1 * abs(r3)
+        y = hi + (lo - d)
+        return y if y == hi + (lo + d) and r else _log(x)
+    if not _MIN_NORMAL <= x < _INF:
+        return math.log(x)
+    ix = _bits(x)
+    tmp = ix - _LOG_OFF
+    i = (tmp >> 45) & 127
+    kd = float(tmp >> 52)
+    r = ((_dbl(ix - ((tmp >> 52) << 52)) - _LOG_CHI[i]) - _LOG_CLO[i]) * _LOG_INVC[i]
+    w = kd * _L_LN2HI + _LOG_LOGC[i]
+    hi = w + r
+    r2 = r * r
+    lo = w - hi + r + kd * _L_LN2LO + r2 * _LA0 + r * r2 * (_LA1 + r * _LA2 + r2 * (_LA3 + r * _LA4))
+    y = hi + (lo - _DLOG)
+    return y if y == hi + (lo + _DLOG) else _log(x)
+
+
+def _pow_fast(x, y, _ldexp=math.ldexp):
+    if not (_MIN_NORMAL <= x < _INF and 2.0 ** -65 <= abs(y) < 2.0 ** 63):
+        return _pow(x, y)
+    ix = _bits(x)
+    tmp = ix - _POW_OFF
+    i = (tmp >> 45) & 127
+    kd = float(tmp >> 52)
+    z = _dbl(ix - ((tmp >> 52) << 52))
+    u = z * 4294967297.0                           # split z so that zhi * invc is exact
+    zhi = u - (u - z)
+    invc = _POW_INVC[i]
+    rhi = zhi * invc - 1.0
+    rlo = (z - zhi) * invc
+    r = rhi + rlo                                  # exact
+    t1 = kd * _P_LN2HI + _POW_LOGC[i]
+    t2 = t1 + r
+    ar = _PA0 * r
+    ar2 = r * ar
+    arhi2 = rhi * (_PA0 * rhi)
+    hi = t2 + arhi2
+    lo = (kd * _P_LN2LO + _POW_LOGCTAIL[i] + (t1 - t2 + r) + rlo * (ar + _PA0 * rhi) + (t2 - hi + arhi2)
+          + r * ar2 * (_PA1 + r * _PA2 + ar2 * (_PA3 + r * _PA4 + ar2 * (_PA5 + r * _PA6))))
+    log_hi = hi + lo
+    log_lo = hi - log_hi + lo
+    ehi = y * log_hi
+    if not _TINY <= abs(ehi) < 512.0:
+        return _pow(x, y)
+    u = y * _SPLIT
+    yhi = u - (u - y)
+    ylo = y - yhi
+    u = log_hi * _SPLIT
+    lhi = u - (u - log_hi)
+    llo = log_hi - lhi
+    elo = y * log_lo + (((yhi * lhi - ehi) + yhi * llo + ylo * lhi) + ylo * llo)
+    kd = (_INVLN2N * ehi + _SHIFT) - _SHIFT
+    r = ehi + kd * _NLN2HI + kd * _NLN2LO + elo
+    k = int(kd)
+    i = k & 127
+    r2 = r * r
+    t = _EXP_TAIL[i] + r + r2 * (_C2 + r * _C3) + r2 * r2 * (_C4 + r * _C5)
+    s = _EXP_SCALE[i]
+    res = s + s * (t - _DPOW)
+    if res == s + s * (t + _DPOW):
+        return _ldexp(res, k >> 7)
+    return _pow(x, y)
+
+
+def _do_sin_fast(x, dx):
+    """Sine of x + dx, or None if the rounding is not certain."""
+    a = abs(x)
+    if a < 0.126:
+        xx = x * x
+        x3 = x * xx
+        t = (((((_S5 * xx + _S4) * xx + _S3) * xx + _S2) * xx + _S1) * x - 0.5 * dx) * xx + dx
+        d = 2.0 ** -50 * abs(x3)
+        y = x + (t - d)
+        return y if y == x + (t + d) and x else None
+    if x <= 0.0:
+        dx = -dx
+    u = _BIG + a
+    k = (_bits(u) & 0xffffffff) << 2
+    r = a - (u - _BIG)
+    xx = r * r
+    s = r + (dx + r * xx * (_SN3 + xx * _SN5))
+    c = r * dx + xx * (_CS2 + xx * (_CS4 + xx * _CS6))
+    sn, ssn, cs, ccs = _SC[k:k + 4]
+    cor = (ssn + s * ccs - sn * c) + cs * s
+    y = sn + (cor - _DTRIG)
+    return math.copysign(y, x) if y == sn + (cor + _DTRIG) else None
+
+
+def _do_cos_fast(x, dx):
+    if x < 0.0:
+        dx = -dx
+    a = abs(x)
+    u = _BIG + a
+    k = (_bits(u) & 0xffffffff) << 2
+    r = a - (u - _BIG) + dx
+    xx = r * r
+    s = r + r * xx * (_SN3 + xx * _SN5)
+    c = xx * (_CS2 + xx * (_CS4 + xx * _CS6))
+    sn, ssn, cs, ccs = _SC[k:k + 4]
+    cor = (ccs - s * ssn - cs * c) - sn * s
+    y = cs + (cor - _DTRIG)
+    return y if y == cs + (cor + _DTRIG) else None
+
+
+def _reduced_fast(x, n):
+    xn = (x * _HPINV + _TOINT) - _TOINT
+    n += int(xn)
+    y = (x - xn * _MP1) - xn * _MP2
+    t1 = xn * _PP3
+    t2 = y - t1
+    db = (y - t2) - t1
+    t1 = xn * _PP4
+    b = t2 - t1
+    db += (t2 - b) - t1
+    res = _do_cos_fast(b, db) if n & 1 else _do_sin_fast(b, db)
+    return -res if n & 2 and res is not None else res
+
+
+def _sin_fast(x):
+    a = abs(x)
+    y = None
+    if 2.0 ** -26 <= a < _R1:
+        y = _do_sin_fast(x, 0.0)
+    elif _R1 <= a < _R2:
+        y = _do_cos_fast(_HP0 - a, _HP1)
+        if y is not None:
+            y = math.copysign(y, x)
+    elif _R2 <= a < 1e4:
+        y = _reduced_fast(x, 0)
+    return _sin(x) if y is None else y
+
+
+def _cos_fast(x):
+    a = abs(x)
+    y = None
+    if 2.0 ** -27 <= a < _R1:
+        y = _do_cos_fast(x, 0.0)
+    elif _R1 <= a < _R2:
+        t = _HP0 - a
+        b = t + _HP1
+        y = _do_sin_fast(b, (t - b) + _HP1)
+    elif _R2 <= a < 1e4:
+        y = _reduced_fast(x, 1)
+    return _cos(x) if y is None else y
+
+
+def _acos_fast(x):
+    a = abs(x)
+    if not 0.125 <= a < 0.96875:
+        return _acos(x)
+    k = _bits(a) >> 32
+    if a < 0.25:
+        n, m = 11 * ((k & 0xfffff) >> 15), 6
+    elif a < 0.5:
+        n, m = 11 * ((k & 0xfffff) >> 14) + 352, 6
+    elif a < 0.75:
+        n, m = 1056 + ((k & 0xfe000) >> 11) * 3, 7
+    elif a < 0.921875:
+        n, m = 992 + ((k & 0xfe000) >> 13) * 13, 8
+    elif a < 0.953125:
+        n, m = 884 + ((k & 0xfe000) >> 13) * 14, 9
+    else:
+        n, m = 768 + ((k & 0xfe000) >> 13) * 15, 10
+    d = a - _AS[n]
+    p = 0.0
+    for c in _AS[n + m:n + 1:-1]:
+        p = p * d + c
+    t = d * _AS[n + 1] + (p * (d * d) + _AS[n + m + 1])
+    y = _AS[n + m + 2]
+    if x > 0.0:
+        y, t = _HP0 - y, _HP1 - t
+    else:
+        y, t = _HP0 + y, _HP1 + t
+    res = y + (t - _DTRIG)
+    return res if res == y + (t + _DTRIG) else _acos(x)
+
+
 _mode = os.environ.get("CRHMPY_LIBM", "")
 SYSTEM = _mode == "system" or (_mode != "python" and platform.libc_ver()[0] == "glibc")
 if SYSTEM:
     exp, log, pow, log10 = math.exp, math.log, math.pow, math.log10
     sin, cos, acos, atan = math.sin, math.cos, math.acos, math.atan
 else:
-    exp, log, pow, log10, sin, cos, acos, atan = _exp, _log, _pow, _log10, _sin, _cos, _acos, _atan
+    # CRHM often repeats a call with the same arguments, so remembering recent results saves time.
+    _f = hasattr(math, "fma")
+    exp = lru_cache(256)(_exp if _f else _exp_fast)
+    log = lru_cache(256)(_log if _f else _log_fast)
+    _pow_cached = lru_cache(256)(_pow if _f else _pow_fast)
+    log10, atan = _log10, _atan
+    sin, cos, acos = (_sin, _cos, _acos) if _f else (_sin_fast, _cos_fast, _acos_fast)
+
+    def pow(x, y):
+        # 0.0 and -0.0 are the same cache key but not the same argument
+        return _pow_cached(x, y) if x else math.pow(x, y)

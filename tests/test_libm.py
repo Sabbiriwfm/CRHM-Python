@@ -55,7 +55,10 @@ def digest(name, f):
 
 @pytest.mark.parametrize("name", ARGS)
 def test_same_bits_as_glibc(name):
-    assert digest(name, getattr(libm, "_" + name)) == GLIBC[name]
+    assert digest(name, getattr(libm, name)) == GLIBC[name]             # the one crhmpy uses here
+    assert digest(name, getattr(libm, "_" + name)) == GLIBC[name]       # with FMA
+    if hasattr(libm, f"_{name}_fast"):                                  # without FMA instructions
+        assert digest(name, getattr(libm, f"_{name}_fast")) == GLIBC[name]
 
 
 def test_fma_rounds_once():
@@ -70,7 +73,8 @@ def test_fma_rounds_once():
                                                ("pow", (-2.0, 0.5), ValueError), ("pow", (0.0, -1.0), ValueError),
                                                ("exp", (1000.0,), OverflowError), ("acos", (1.5,), ValueError)])
 def test_same_errors_as_math(name, args, error):
-    for f in (getattr(math, name), getattr(libm, "_" + name)):
+    for f in (getattr(math, name), getattr(libm, name), getattr(libm, "_" + name),
+              getattr(libm, f"_{name}_fast")):
         with pytest.raises(error):
             f(*args)
 
@@ -78,6 +82,7 @@ def test_same_errors_as_math(name, args, error):
 def test_special_values():
     assert libm._exp(0.0) == 1.0 and libm._exp(-math.inf) == 0.0 and libm._exp(-800.0) == 0.0
     assert libm._pow(0.0, 0.0) == 1.0 and libm._pow(0.0, 2.0) == 0.0 and libm._pow(5.0, 0.0) == 1.0
+    assert [math.copysign(1.0, libm.pow(z, 3.0)) for z in (0.0, -0.0)] == [1.0, -1.0]
     assert libm._log(1.0) == 0.0 and libm._log(math.inf) == math.inf
     assert libm._acos(1.0) == 0.0 and libm._acos(-1.0) == math.pi
     assert math.isnan(libm._exp(math.nan)) and math.isnan(libm._log(math.nan)) and math.isnan(libm._pow(math.nan, 2.0))

@@ -1,0 +1,26 @@
+--- a/crhmcode/src/modules/waterquality/ClassWQ_Soil.cpp
++++ b/crhmcode/src/modules/waterquality/ClassWQ_Soil.cpp
+@@ -1229,6 +1229,8 @@
+                     if (transp_limited[hh] == 1 && et_type == 2)
+                         et_type = 1;
+ 
++                    const double rechr_mWQ = conc_soil_rechr_lay[Sub][hh] * soil_rechr[hh]; // dissolved mass before evapotranspiration
++                    const double lower_mWQ = conc_soil_lower_lay[Sub][hh] * soil_lower[hh];
+                     et = 0.0;
+ 
+                     switch (et_type) {  // handle evaporation
+@@ -1267,6 +1269,14 @@
+                         }
+                         break;
+                     } // switch
++                    if (soil_rechr[hh] > 0.0) {
++                        conc_soil_rechr_lay[Sub][hh] = rechr_mWQ / soil_rechr[hh];
++                        if (soil_lower[hh] > 0.0) conc_soil_lower_lay[Sub][hh] = lower_mWQ / soil_lower[hh];
++                    }
++                    else if (soil_lower[hh] > 0.0) {
++                        conc_soil_rechr_lay[Sub][hh] = 0.0;
++                        conc_soil_lower_lay[Sub][hh] = (rechr_mWQ + lower_mWQ) / soil_lower[hh];
++                    }
+ 
+                     hru_actet[hh] += et;
+ 

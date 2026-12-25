@@ -61,14 +61,21 @@ the C++ engine by itself, without Linux, WSL, Visual Studio or administrator rig
 | [CRHM_Python_v1.40.ipynb](notebooks/CRHM_Python_v1.40.ipynb) | Tour of both backends: tests, bundled examples against the C++ reference, your own project |
 | [CRHM_Wetland_Nutrients_Step_by_Step.ipynb](notebooks/CRHM_Wetland_Nutrients_Step_by_Step.ipynb) | Nitrogen and phosphorus in a wetland pond: inputs, run, mass balance, soil processes, transport, comparison with measurements. Runs on the corrected C++ engine and **needs your own project and measurements**, which are not included |
 
-## Nutrient routing correction
+## Nutrient corrections
 
-In the original C++ module `WQ_Netroute_M_D`, nutrients carried by runoff from
-one HRU to another were lost.
-[patches/](patches/README.md) holds a correction and explains it. The nutrient
-notebook applies it. The `crhmpy` package does not: `build_engine` builds the
-upstream engine as it is, and the water quality soil and routing modules are
-not translated to Python yet.
+The original C++ water quality modules lose or miscount nutrients in three places:
+
+* **Routing** (`WQ_Netroute_M_D`): nutrients carried by runoff from one HRU to
+  another were lost.
+* **Soil units** (`WQ_Soil_BGC`): starting organic nitrogen, phosphorus and
+  carbon, and plant uptake, were wrongly multiplied by the HRU area.
+* **Evaporation** (`WQ_Soil`): nutrients dissolved in soil water disappeared
+  when the water evaporated.
+
+[patches/](patches/README.md) holds a correction for each and explains it. The
+nutrient notebook applies all three. The `crhmpy` package does not:
+`build_engine` builds the upstream engine as it is, and the water quality soil
+and routing modules are not translated to Python yet.
 
 ## Repository layout
 

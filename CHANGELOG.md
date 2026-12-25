@@ -6,6 +6,9 @@
   functions bit for bit where the C library is not glibc (Windows, macOS).
   Before this, `SnobalCRHM` runs on Windows could differ from the reference,
   because its adaptive time step amplifies last-bit differences.
+* `patches/`: two corrections to the C++ soil nutrient code (area units of the
+  starting stores and plant uptake; nutrients lost with evaporation).
+* The nutrient notebook applies both and has a full phosphorus part.
 
 ## 1.40-alpha (2026-12-19)
 

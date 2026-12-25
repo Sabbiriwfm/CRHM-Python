@@ -1,0 +1,59 @@
+--- a/crhmcode/src/modules/waterquality/WQ_Soil_NPCcycling.cpp
++++ b/crhmcode/src/modules/waterquality/WQ_Soil_NPCcycling.cpp
+@@ -361,19 +361,19 @@
+   for(hh = 0; hh < nhru; ++hh) {
+     fracminP[hh] = 0.0;
+     cropuptake[hh] = 0.0;
+-    surfsoil_labileN_mWQ[hh] = surfsoil_masslabileNmass_init[hh] * hru_area[hh];
+-    surfsoil_labileP_mWQ[hh] = surfsoil_masslabilePmass_init[hh] * hru_area[hh];;
+-    surfsoil_refractoryN_mWQ[hh] = surfsoil_massrefractoryNmass_init[hh] * hru_area[hh];;
+-    surfsoil_refractoryP_mWQ[hh] = surfsoil_massrefractoryPmass_init[hh] * hru_area[hh];;
++    surfsoil_labileN_mWQ[hh] = surfsoil_masslabileNmass_init[hh];
++    surfsoil_labileP_mWQ[hh] = surfsoil_masslabilePmass_init[hh];;
++    surfsoil_refractoryN_mWQ[hh] = surfsoil_massrefractoryNmass_init[hh];;
++    surfsoil_refractoryP_mWQ[hh] = surfsoil_massrefractoryPmass_init[hh];;
+     denitrification_surfsoil[hh] = 0.0;
+ 
+     for(long ll = 0; ll < maxsoillayers; ++ll) {
+-      refractoryN_lay[ll][hh] = refractoryNmass_init_lay[ll][hh] * hru_area[hh];
+-      refractoryP_lay[ll][hh] = refractoryPmass_init_lay[ll][hh] * hru_area[hh];
+-      refractoryC_lay[ll][hh] = refractoryCmass_init_lay[ll][hh] * hru_area[hh];
+-      labileN_lay[ll][hh] = labileNmass_init_lay[ll][hh] * hru_area[hh];
+-      labileP_lay[ll][hh] = labilePmass_init_lay[ll][hh] * hru_area[hh];
+-      labileC_lay[ll][hh] = labileCmass_init_lay[ll][hh] * hru_area[hh];
++      refractoryN_lay[ll][hh] = refractoryNmass_init_lay[ll][hh];
++      refractoryP_lay[ll][hh] = refractoryPmass_init_lay[ll][hh];
++      refractoryC_lay[ll][hh] = refractoryCmass_init_lay[ll][hh];
++      labileN_lay[ll][hh] = labileNmass_init_lay[ll][hh];
++      labileP_lay[ll][hh] = labilePmass_init_lay[ll][hh];
++      labileC_lay[ll][hh] = labileCmass_init_lay[ll][hh];
+       water_lay[ll][hh] = 0.0;
+       watermax_lay[ll][hh] = 0.0;
+       NO3_Npool_lay[ll][hh] = 0.0;
+@@ -1246,7 +1246,7 @@
+ 
+     if(calcN[hh]){
+       // for NO3
+-      plant_uptk_mWQ = std::fmin(plant_uptk_NO3N_lay[0][hh]* tmpfcn[0] * smfcn[0] * hru_area[hh], 
++      plant_uptk_mWQ = std::fmin(plant_uptk_NO3N_lay[0][hh]* tmpfcn[0] * smfcn[0], 
+                     maxpooluptake[0]*(surfsoil_solub_mWQ_lay[i_no3n][hh] + NO3_Npool_lay[0][hh]));
+       if (plant_uptk_mWQ <= surfsoil_solub_mWQ_lay[i_no3n][hh]){
+         surfsoil_solub_mWQ_lay[i_no3n][hh] -= plant_uptk_mWQ;
+@@ -1270,7 +1270,7 @@
+       plant_uptk_NO3N_mWQ_lay[1][hh] = excess_pltup;
+ 
+       // for NH4
+-      plant_uptk_mWQ = min <double>(plant_uptk_NH4N_lay[0][hh]* tmpfcn[0] * smfcn[0] * hru_area[hh], 
++      plant_uptk_mWQ = min <double>(plant_uptk_NH4N_lay[0][hh]* tmpfcn[0] * smfcn[0], 
+                     maxpooluptake[0]*(surfsoil_solub_mWQ_lay[i_nh4n][hh] + NH4_Npool_lay[0][hh]));
+       if (plant_uptk_mWQ <= surfsoil_solub_mWQ_lay[i_nh4n][hh]){
+         surfsoil_solub_mWQ_lay[i_nh4n][hh] -= plant_uptk_mWQ;
+@@ -1295,7 +1295,7 @@
+     }
+ 
+     if(calcP[hh]){
+-      plant_uptk_mWQ = min <double>(plant_uptk_SRP_lay[0][hh]* tmpfcn[0] * smfcn[0] * hru_area[hh], 
++      plant_uptk_mWQ = min <double>(plant_uptk_SRP_lay[0][hh]* tmpfcn[0] * smfcn[0], 
+                     maxpooluptake[0]*(surfsoil_solub_mWQ_lay[i_srp][hh] + SRPpool_lay[0][hh]));
+       if (plant_uptk_mWQ <= surfsoil_solub_mWQ_lay[i_srp][hh]){
+         surfsoil_solub_mWQ_lay[i_srp][hh] -= plant_uptk_mWQ;
